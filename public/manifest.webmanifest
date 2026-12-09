@@ -9,13 +9,13 @@
   "theme_color": "#183c2d",
   "icons": [
     {
-      "src": "/apple-touch-icon.png?v=5",
+      "src": "/club-golf-ball-v6.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon.svg?v=5",
+      "src": "/club-golf-ball-v6.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
