@@ -2,6 +2,17 @@
   "name": "pitch-putt",
   "compatibility_date": "2026-12-09",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "main": "src/worker.js",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pitch-putt-data"
+    }
+  ]
 }
