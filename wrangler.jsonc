@@ -6,7 +6,8 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/*",
-      "/apple-touch-icon.png"
+      "/apple-touch-icon.png",
+      "/club-golf-ball-v6.png"
     ]
   },
   "main": "src/worker.js",
