@@ -4,7 +4,8 @@ const ddl=[
 'CREATE TABLE IF NOT EXISTS pp_sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES pp_users(id), expires INTEGER NOT NULL)',
 'CREATE TABLE IF NOT EXISTS pp_attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, until INTEGER NOT NULL)',
 'CREATE TABLE IF NOT EXISTS pp_cards (user_id TEXT NOT NULL REFERENCES pp_users(id), id TEXT NOT NULL, year INTEGER NOT NULL, holes INTEGER NOT NULL, strokes INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(user_id,id))',
-'CREATE INDEX IF NOT EXISTS pp_cards_year ON pp_cards(year,holes,user_id)'
+'CREATE INDEX IF NOT EXISTS pp_cards_year ON pp_cards(year,holes,user_id)',
+'CREATE TABLE IF NOT EXISTS pp_preferences (user_id TEXT PRIMARY KEY REFERENCES pp_users(id), reference_id TEXT NOT NULL)'
 ];
 let ready;
 async function init(db){if(!ready)ready=db.batch(ddl.map(q=>db.prepare(q))).catch(e=>{ready=null;throw e});await ready}
@@ -33,6 +34,9 @@ let u=await db.prepare('SELECT * FROM pp_users WHERE handle=?').bind(handle).fir
 if(p==='/api/logout'&&m==='POST'){const t=req.headers.get('Cookie')?.match(/(?:^|;\s*)pp_session=([a-f0-9]{64})(?:;|$)/)?.[1];if(t)await db.prepare('DELETE FROM pp_sessions WHERE token_hash=?').bind(await digest(t)).run();return json({ok:true},200,{'set-cookie':cookie('',0)})}
 const u=await user(req,db);if(!u)return err('Inicia sessió.',401);
 if(p==='/api/me'&&m==='GET')return json({user:u});
+if(p==='/api/reference'&&m==='GET'){const row=await db.prepare('SELECT reference_id FROM pp_preferences WHERE user_id=?').bind(u.id).first();return json({reference:row?.reference_id??null})}
+if(p==='/api/reference'&&m==='POST'){let b;try{b=await readBody(req)}catch{return err('Dades incorrectes.')};const id=b?.reference;if(typeof id!=='string'||!/^[a-z0-9][a-z0-9-]{0,99}$/.test(id))return err('Camp no vàlid.');await db.prepare('INSERT INTO pp_preferences(user_id,reference_id) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET reference_id=excluded.reference_id').bind(u.id,id).run();return json({reference:id})}
+
 if(p==='/api/rounds'&&m==='GET'){const {results}=await db.prepare('SELECT data FROM pp_cards WHERE user_id=? ORDER BY year DESC').bind(u.id).all();return json({rounds:results.map(x=>JSON.parse(x.data))})}
 if(p==='/api/rounds'&&m==='POST'){let b;try{b=await readBody(req)}catch{return err('Dades incorrectes.')};const cards=Array.isArray(b.rounds)?b.rounds:[];if(cards.length<1||cards.length>20||!cards.every(validCard))return err('Targeta no vàlida.');await db.batch(cards.map(r=>{const c=canonical(r,u);return db.prepare('INSERT INTO pp_cards(user_id,id,year,holes,strokes,data) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,id) DO NOTHING').bind(u.id,c.id,yearOf(c.finished),c.scores.length,c.scores.reduce((a,b)=>a+b,0),JSON.stringify(c))}));return json({ok:true})}
 if(p==='/api/league'&&m==='GET'){const y=Number(url.searchParams.get('year')||yearOf(new Date().toISOString())),n=Number(url.searchParams.get('holes')||18);if(!Number.isInteger(y)||y<2000||y>2100||![9,18].includes(n))return err('Temporada incorrecta.');const {results}=await db.prepare('SELECT u.id,u.name,c.strokes FROM pp_users u LEFT JOIN pp_cards c ON c.user_id=u.id AND c.year=? AND c.holes=?').bind(y,n).all();const rows=new Map();for(const r of results){if(!rows.has(r.id))rows.set(r.id,{name:r.name,scores:[]});if(r.strokes!==null)rows.get(r.id).scores.push(r.strokes)}const standings=[...rows.values()].map(r=>{const s=r.scores.sort((a,b)=>a-b);return {name:r.name,rounds:s.length,best:s[0]??null,average:s.length?s.reduce((a,b)=>a+b,0)/s.length:null,points:s.slice(0,10).reduce((a,b)=>a+Math.max(0,10+3*n-b),0)}}).sort((a,b)=>b.points-a.points||(a.average??Infinity)-(b.average??Infinity)||(a.best??Infinity)-(b.best??Infinity)||a.name.localeCompare(b.name));return json({year:y,holes:n,standings})}
