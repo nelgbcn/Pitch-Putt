@@ -146,3 +146,30 @@ La fitxa actual de Vallromanes correspon al recorregut Vilanova. Contrastat amb 
 - Cap club contactat. Propera via concreta: demanar a la FCPP o a cada club, amb aprovació del titular, els plànols numerats vigents/targetes ACPP i EPPA (i autorització d'ús a l'aplicació); alternativament, obtenir geometria de tees i greens d'un proveïdor amb llicència i validar la numeració amb el club. Les pistes històriques no són plànols nous confirmats i no augmenten el recompte. El desplegament segueix pendent d'autorització de Cloudflare.
 
 Fitxer arxivat conservat al repositori per a revisió: `public/maps/sant-cebria-plan-historic-2003.gif` (SHA-256 `d0bbcda702a2bd3730c130325407b9a6907dd9479ef74230798da42f3a720234`). No es presenta com a plànol vigent a l'aplicació. Disset fitxes originals de 2002/03 concorden amb les descripcions actuals. La fitxa antiga del 6 ha respost 503, però la [fitxa oficial del 6 de 2010](https://web.archive.org/web/20100322223831id_/http://www.golfsantcebria.com:80/sceb/forats/Nou_forat6.htm) ha estat recuperada i també concorda. En total, les 18 descripcions històriques coincideixen amb les actuals. El dibuix es mostra en una secció històrica separada del mapa actual, amb etiqueta explícita i zoom; no és encara una verificació de la geometria vigent i no incrementa els recomptes.
+
+
+## Vallromanes: plànol i divuit visuals Vilanova recuperats
+
+La captura actual aportada per Manel mostra el mateix plànol general que l'arxiu oficial del web, amb 18 forats taronja i nou greens blaus. Recuperats [plànol original tècnic 1576 × 772](https://web.archive.org/web/20181130223027id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/campo.jpg) i [versió de portada](https://web.archive.org/web/20180827155545id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/HOME_campo-1.jpg?id=6869). Es publica la versió de millor resolució a `public/maps/vallromanes-general.jpg`. La fitxa integra Vilanova CAT/EPPA i no confon la ruta blava.
+
+17 diagrames individuals numerats del club recuperats dels originals 1024 × 1024: forats 1–4, 6–18. S'han verificat visualment números, greens i sortides, retallant només el marge blanc. El fitxer individual 5-1.jpg de l'arxiu està truncat a 12.652 bytes (resposta Wayback warning 299), de manera que s'ha utilitzat un retall real del plànol general original, orientat verticalment i etiquetat com a retall, no com a diagrama individual. Queden 17 diagrames individuals originals + 1 retall original general, 18 notes i 18 distàncies CAT i EPPA. Font de referència actual: [Web oficial](https://pitchandputtvallromanes.com/campo/). Fonts arxivades per forat:
+- 1: https://web.archive.org/web/20181130195113id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/1-1.jpg
+- 2: https://web.archive.org/web/20181130234226id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/2-1.jpg
+- 3: https://web.archive.org/web/20181130224002id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/3-1.jpg
+- 4: https://web.archive.org/web/20181130211225id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/4-1.jpg
+- 5: https://web.archive.org/web/20181201021522id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/5-1.jpg
+- 6: https://web.archive.org/web/20181130221614id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/6-1.jpg
+- 7: https://web.archive.org/web/20181201012152id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/7-1.jpg
+- 8: https://web.archive.org/web/20181201032851id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/8-1.jpg
+- 9: https://web.archive.org/web/20181130202407id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/9-1.jpg
+- 10: https://web.archive.org/web/20181130210258id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/10-1.jpg
+- 11: https://web.archive.org/web/20181201020226id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/11-1.jpg
+- 12: https://web.archive.org/web/20181130222704id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/12-1.jpg
+- 13: https://web.archive.org/web/20181201013150id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/13-1.jpg
+- 14: https://web.archive.org/web/20181201030119id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/14-1.jpg
+- 15: https://web.archive.org/web/20181130200141id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/15-1.jpg
+- 16: https://web.archive.org/web/20181130233037id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/16-1.jpg
+- 17: https://web.archive.org/web/20181130223023id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/17-1.jpg
+- 18: https://web.archive.org/web/20181130203926id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/18-1.jpg
+
+Sant Cebrià: les notes dels 18 forats s'han confrontat amb la captura de la taula oficial actual i ampliat els matisos pràctics. Peralada: els 9 diagrames de doble tee originals segueixen vinculats a les 18 sortides, tal com mostra la captura del tee 4/13 (87/108 m). S'ha incorporat zoom amb controls +/− i desplaçament del mapa per facilitar-ne la consulta al mòbil. Recompte de plànols generals actuals verificats: 11 (més el plànol històric de Sant Cebrià); Vallromanes ara sí amb visual per a les 18 posicions, diferenciant els 17 diagrames i el retall del forat 5.
