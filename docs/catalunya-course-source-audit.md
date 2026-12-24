@@ -195,3 +195,35 @@ Vallromanes: prova real Chromium a 430 × 932. La pàgina de camp no comença un
 ## Vallromanes: redibuix vectorial clar i vistes de ruta
 
 El plànol oficial de 1576 × 772 és la referència de geometria, però a la pantalla de mòbil els números originals es veuen petits. Es manté íntegrament el JPG original i es crea una versió vectorial simplificada a partir dels contorns i colors de la imatge original. Els números s'han transcrit i situat manualment en les posicions dels 18 forats taronja i nou greens blaus; es prioritza la llegibilitat, s'han suavitzat contorns sense afegir elements que no constin a la font, i la versió original està accessible per a detalls. El dibuix vectorial no és un mapa georeferenciat ni una nova targeta. S'afegeixen dues vistes vectorials ampliades (Vilanova 18 i Vallromanes 9 greens) perquè es puguin llegir a 430 px i amb zoom. La ruta blava es mostra al mapa, però no s'ha confós amb els 18 forats de la targeta Vilanova.
+
+
+## Fornells, Lleida i bonÀrea: 57 visuals nous amb imatge real
+
+Mapa general i 18 ortofotos verticals per cadascun dels tres camps. Totes les posicions són diferents i concorden visualment amb els greens de l'ortofoto ICGC 2025. Fonts de numeració i punts de sortida/green orientatius: [Fornells](https://morris.golf/courses/pitch-y-putt-fornells), [Lleida](https://morris.golf/courses/pitch-and-putt-lleida), [bonÀrea](https://morris.golf/courses/bon-area-golf-pitch-y-putt). Font imatge: [ICGC ortofoto territorial 25 cm 2025](https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms), CC BY 4.0. No s'han dibuixat tees EPPA no verificats ni indicacions GPS; les distàncies es llegeixen només a les targetes documentades. Coordenades orientatives, imatge i fonts per camp en els JSON `docs/fornells-source-coordinates.json`, `docs/lleida-source-coordinates.json` i `docs/bonarea-source-coordinates.json`.
+
+Lleida: recuperades les **18 fitxes oficials del recorregut FCPP** del web del club, amb metres, HCP i descripcions tècniques (2019–2024). HCP 1–18 documentats. El primer forat és 85 m a la targeta/guia oficial arxivada (no 95 m de la font secundària anterior). La línia pública de Morris concorda aproximadament amb 86,5 m. La font oficial mateixa repeteix el text a 12/13 i 14/15; s'identifica la coincidència, sense inventar detalls. Fonts per forat:
+- 1: https://web.archive.org/web/20210509215627id_/http://pitchandputtlleida.com/recorregut_fcpp/forat1 · 85 metres - Hcp 15
+- 2: https://web.archive.org/web/20190724001644id_/http://pitchandputtlleida.com/recorregut_fcpp/forat2 · 93 metres - Hcp 9
+- 3: https://web.archive.org/web/20210509225228id_/http://pitchandputtlleida.com/recorregut_fcpp/forat3 · 101 metres - Hcp 1
+- 4: https://web.archive.org/web/20190724004809id_/http://pitchandputtlleida.com/recorregut_fcpp/forat4 · 73 metres - Hcp 7
+- 5: https://web.archive.org/web/20211206000458id_/http://pitchandputtlleida.com/recorregut_fcpp/forat5 · 112 metres - Hcp 5
+- 6: https://web.archive.org/web/20190724000026id_/http://pitchandputtlleida.com/recorregut_fcpp/forat6 · 115 metres - Hcp 3
+- 7: https://web.archive.org/web/20211205224903id_/http://pitchandputtlleida.com/recorregut_fcpp/forat7 · 85 metres - Hcp 13
+- 8: https://web.archive.org/web/20211205231319id_/http://pitchandputtlleida.com/recorregut_fcpp/forat8 · 78 metres - Hcp 17
+- 9: https://web.archive.org/web/20211205233417id_/http://pitchandputtlleida.com/recorregut_fcpp/forat9 · 93 metres - Hcp 11
+- 10: https://web.archive.org/web/20211205224252id_/http://pitchandputtlleida.com/recorregut_fcpp/forat10 · 70 metres - Hcp 18
+- 11: https://web.archive.org/web/20211205235033id_/http://pitchandputtlleida.com/recorregut_fcpp/forat11 · 91 metres - Hcp 2
+- 12: https://web.archive.org/web/20211205225635id_/http://pitchandputtlleida.com/recorregut_fcpp/forat12 · 73 metres - Hcp 16
+- 13: https://web.archive.org/web/20220124205859id_/http://pitchandputtlleida.com/recorregut_fcpp/forat13 · 102 metres - Hcp 4
+- 14: https://web.archive.org/web/20240226073227id_/http://www.pitchandputtlleida.com/recorregut_fcpp/forat14 · 70 metres - Hcp 14
+- 15: https://web.archive.org/web/20240226075121id_/http://www.pitchandputtlleida.com/recorregut_fcpp/forat15 · 103 metres - Hcp 10
+- 16: https://web.archive.org/web/20240226081355id_/http://www.pitchandputtlleida.com/recorregut_fcpp/forat16 · 103 metres - Hcp 6
+- 17: https://web.archive.org/web/20240226083830id_/http://www.pitchandputtlleida.com/recorregut_fcpp/forat17 · 76 mts - Hcp 12
+- 18: https://web.archive.org/web/20240226085528id_/http://www.pitchandputtlleida.com/recorregut_fcpp/forat18 · 74 metres - Hcp 8
+
+Bellpuig: **no incorporat** el mapa orientatiu derivat de Morris. Els 18 punts públics comparteixen 9 greens en parelles 1/10 etc. a menys d'1 m. L'ortofoto actual mostra més elements de joc i el web del club indica ampliació de 9 a 18 l'any 2006. La [revista Ara Lleida](https://aralleida.cat/wp-content/uploads/2020/08/revista_aralleida_31.pdf#page=41) conté el plànol de nou greens de l'època, no acredita la numeració actual completa. Cal plànol/tarjeta actual o posicions de les 18 trajectòries confirmades pel club; no s'han barrejat rutes.
+
+Lloret: les 18 previsualitzacions de Morris són imatges 3D pròpies del proveïdor, no ortofotos directes de l'IGN amb punts visibles. No s'han copiat ni reutilitzat com a cartografia. S'han identificat pàgines oficials històriques de descripció de forats, que no han respost completament. Can Cuyàs: el recull oficial històric mostra un mapa de 9 greens, pendent confirmar que sigui el recorregut P&P i no el de golf. Can Mascaró: pàgina oficial històrica `mapacamp-definitiu` trobada, però el fitxer JPG no figura a l'arxiu; la targeta històrica de 2015 ha estat recuperada, vigència pendent de contrast. No compten com a plànols complets.
+
+
+Fornells i bonÀrea: 18 observacions visuals específiques per a cada recorregut, revisades en les 36 ortofotos individuals. Només s'hi descriuen els arbres, aigua, camins o configuració de terreny visibles en la fotografia, amb la direcció de joc orientativa. No s'assignen obstacles reglamentaris, fora de límits, pendents de green ni posicions de bandera que no estiguin documentades. Etiquetades explícitament com a **lectura visual de l'ortofoto, no descripció oficial del club** a la guia i durant la partida.
