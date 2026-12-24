@@ -190,3 +190,8 @@ Recuperats amb HTTP 200 i verificats visualment els nou diagrames originals (tee
 ## Verificació funcional anterior
 
 Vallromanes: prova real Chromium a 430 × 932. La pàgina de camp no comença una partida automàticament; forats 14 i 5 carreguen els recursos locals i la distància/HCP correctes; el mapa general carrega a 1576 × 772 i el visor augmenta de 100% a 200% amb desplaçament i retorna a 100%. Prova del JavaScript real (inclòs fitxer editorial) també ha validat forat 5 (etiqueta de retall), forat 14 (120 m), rutes del mapa, Peralada forat 4 (87 m) i Sant Cebrià forat 7. Captures de prova separades desades a Library, no equivalen a producció publicada.
+
+
+## Vallromanes: redibuix vectorial clar i vistes de ruta
+
+El plànol oficial de 1576 × 772 és la referència de geometria, però a la pantalla de mòbil els números originals es veuen petits. Es manté íntegrament el JPG original i es crea una versió vectorial simplificada a partir dels contorns i colors de la imatge original. Els números s'han transcrit i situat manualment en les posicions dels 18 forats taronja i nou greens blaus; es prioritza la llegibilitat, s'han suavitzat contorns sense afegir elements que no constin a la font, i la versió original està accessible per a detalls. El dibuix vectorial no és un mapa georeferenciat ni una nova targeta. S'afegeixen dues vistes vectorials ampliades (Vilanova 18 i Vallromanes 9 greens) perquè es puguin llegir a 430 px i amb zoom. La ruta blava es mostra al mapa, però no s'ha confós amb els 18 forats de la targeta Vilanova.
