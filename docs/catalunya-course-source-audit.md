@@ -1,6 +1,6 @@
 # Catalunya – inventari de fonts de plànols i targetes
 
-Revisió de les 36 fitxes catalanes que ja consten a l'app, comparades amb el directori FCPP/ACPP: https://pitch.cat/camps/index.php. La FCPP enumera 37 membres (35 de les quatre províncies catalanes i 2 d'altres zones); el directori de tercers enumera 36 a Catalunya. Cal conciliar-ne la llista abans de considerar completa la cobertura de tots els camps existents. No es compta el mapa de situació ni una foto genèrica com a plànol del recorregut.
+Revisió de les 36 fitxes catalanes que ja consten a l'app, comparades amb el directori FCPP/ACPP: https://pitch.cat/camps/index.php. La FCPP enumera 37 membres (35 de les quatre províncies catalanes i 2 d'altres zones); el directori de tercers enumera 36 a Catalunya. La conciliació confirma coincidència exacta dels 35 membres catalans amb les fitxes de l’app. Bonmont és l’única fitxa extra, no llistada com a membre actual. Els altres 2 membres són d’Andorra. No es compta el mapa de situació ni una foto genèrica com a plànol del recorregut.
 
 Els recomptes són de material assignat al codi, no de càrrega al desplegament públic. Les fonts marcades com a pendents són fonts existents de la fitxa, no una confirmació que publiquin un plànol. No s'ha publicat el codi nou a Cloudflare encara.
 
@@ -46,3 +46,77 @@ Els recomptes són de material assignat al codi, no de càrrega al desplegament 
 ## Proper pas
 
 Conciliar la llista de la FCPP/ACPP amb les 36 fitxes, buscar plànols oficials de cada club, contrastar les targetes de competició i comprovar cada forat al mòbil. Les fonts que donin error no s'han de reconstruir ni substituir per dibuixos inventats. Publicar amb Wrangler i comprovar la web pública abans de declarar cap reparació en producció.
+
+## Directori FCPP/ACPP: font per a cadascun dels 37 membres
+
+El directori actual enllaça làmines informatives del Calendari 2020; són fonts històriques per a contactes i adreces, no targetes de joc ni prova que el telèfon continuï vigent. Les tres làmines de Sant Cebrià, Teià i Tennis Mora inspeccionades no són mapes de forats. Cal contrastar qualsevol dada actual amb la web del club.
+
+| Membre | Làmina de la Federació | Web que indica la Federació |
+|---|---|---|
+| ACCURA TEIA PITCH & PUTT | [Fitxa 170](https://pitch.cat/lluis/Calendari2020/Calendari_2020_31b.jpg) | https://clubsaccura.es/teia |
+| bonÀrea G. PITCH & PUTT | [Fitxa 193](https://pitch.cat/lluis/Calendari2020/Calendari_2020_34.jpg) | http://www.cag.es |
+| CASTELL GODMAR P&P BADALONA | [Fitxa 164](https://pitch.cat/lluis/Calendari2020/Calendari_2020_15.jpg) | http://www.pitchandputt-badalona.com |
+| EL VENDRELL PITCH & PUTT | [Fitxa 140](https://pitch.cat/lluis/Calendari2020/Calendari_2020_7.jpg) | http://www.pitchandputtvendrell.es |
+| ESCOLA G. HCP 1 PITCH & PUTT | [Fitxa 145](https://pitch.cat/lluis/Calendari2020/Calendari_2020_21.jpg) | http://www.hcp1.es |
+| G. URGELL PITCH & PUTT BELLPUIG | [Fitxa 163](https://pitch.cat/lluis/Calendari2020/Calendari_2020_27.jpg) | http://golfurgellpitchandputt.com/ |
+| GOLF LLORET PITCH & PUTT | [Fitxa 160](https://pitch.cat/lluis/Calendari2020/Calendari_2020_16B.jpg) | http://www.pitchandputtlloret.com/ |
+| GOLFSTAR CAMBRILS PITCH & PUTT | [Fitxa 225](https://pitch.cat/lluis/Calendari2020/Calendari_2020_38.jpg) | https://golfstarcambrils.se/ |
+| LA GARRIGA G. P&P | [Fitxa 190](https://pitch.cat/lluis/Calendari2020/Calendari_2020_45.jpg) | https://www.golflagarriga.com |
+| MAS GURUMBAU PITCH & PUTT | [Fitxa 178](https://pitch.cat/lluis/Calendari2020/Calendari_2020_32.jpg) | http://www.masgurumbau.com |
+| MAS PAGÈS PITCH & PUTT | [Fitxa 65](https://pitch.cat/lluis/Calendari2020/Calendari_2020_13.jpg) | http://www.maspages.com |
+| OLLER DEL MAS PITCH AND PUTT | [Fitxa 158](https://pitch.cat/lluis/Calendari2020/Calendari_2020_12.jpg) | http://www.ollerdelmas.com |
+| P&P CASTELLO EMPURIABRAVA | [Fitxa 171](https://pitch.cat/lluis/Calendari2020/Calendari_2020_30.jpg) | https://golfcastello.com/es/inicio/ |
+| P&P GOLF PAR 3 VALL D'ORDINO | [Fitxa 155](https://pitch.cat/lluis/Calendari2020/Calendari_2020_49.jpg) | http://www.ordinogolf.com |
+| PITCH & PUTT CAN CUYÀS G. | [Fitxa 153](https://pitch.cat/lluis/Calendari2020/Calendari_2020_24.jpg) | https://www.cancuyasclub.com/ |
+| PITCH & PUTT CAN PASCUAL | [Fitxa 222](https://pitch.cat/lluis/Calendari2020/Calendari_2020_50BC.jpg) | http://www.pitchandputtcanpascual.com |
+| PITCH & PUTT CAN RAFEL | [Fitxa 157](https://pitch.cat/lluis/Calendari2020/Calendari_2020_26.jpg) | http://www.canrafel.net |
+| PITCH & PUTT CANAL OLIMPIC | [Fitxa 243](https://pitch.cat/lluis/Calendari2020/Calendari_2020_39.jpg) | http://www.canalolimpic.com |
+| PITCH & PUTT COSTA DAURADA | [Fitxa 255](https://pitch.cat/lluis/Calendari2020/Calendari_2020_47.jpg) | www.golfcostadaurada.com/pitch-putt |
+| PITCH & PUTT EL VALLES G. | [Fitxa 181](https://pitch.cat/lluis/Calendari2020/Calendari_2020_33.jpg) | http://vallesgolf.com/es/recorrido-de-pitch-putt/ |
+| PITCH & PUTT FORNELLS | [Fitxa 152](https://pitch.cat/lluis/Calendari2020/Calendari_2020_29b.jpg) | No publicada |
+| PITCH & PUTT FRANCIAC G. | [Fitxa 151](https://pitch.cat/lluis/Calendari2020/Calendari_2020_17.jpg) | http://www.golffranciac.com |
+| PITCH & PUTT GUALTA | [Fitxa 148](https://pitch.cat/lluis/Calendari2020/Calendari_2020_22.jpg) | http://www.gualta.com |
+| PITCH & PUTT LLEIDA | [Fitxa 166](https://pitch.cat/lluis/Calendari2020/Calendari_2020_28.jpg) | http://www.pitchandputtlleida.com |
+| PITCH & PUTT MAS NOU | [Fitxa 212](https://pitch.cat/lluis/Calendari2020/Calendari_2020_36.jpg) | http://www.golfdaro.com |
+| PITCH & PUTT MONTSENY | [Fitxa 167](https://pitch.cat/lluis/Calendari2020/Calendari_2020_11.jpg) | http://www.golfmontseny.com |
+| PITCH & PUTT PERALADA | [Fitxa 213](https://pitch.cat/lluis/Calendari2020/Calendari_2020_37.jpg) | http://www.golfperalada.com |
+| PITCH & PUTT PLATJA D'ARO | [Fitxa 162](https://pitch.cat/lluis/Calendari2020/Calendari_2020_18.jpg) | http://www.pitchputtplatjadaro.com |
+| PITCH & PUTT PORTAL DEL ROC | [Fitxa 142](https://pitch.cat/lluis/Calendari2020/Calendari_2020_20.jpg) | http://www.portaldelrocpitchandputt.com |
+| PITCH & PUTT SANT CEBRIÀ | [Fitxa 144](https://pitch.cat/lluis/Calendari2020/Calendari_2020_8.jpg) | http://www.santcebriapitchandputt.cat |
+| PITCH & PUTT TENNIS MORA | [Fitxa 169](https://pitch.cat/lluis/Calendari2020/Calendari_2020_19.jpg) | http://www.mora.cat |
+| PITCH & PUTT VALLROMANES | [Fitxa 168](https://pitch.cat/lluis/Calendari2020/Calendari_2020_10.jpg) | http://www.pitchandputtvallromanes.com |
+| PITCH & PUTT XIXERELLA ANDORRA | [Fitxa 165](https://pitch.cat/lluis/Calendari2020/Calendari_2020_48.jpg) | http://www.campingxixerella.com |
+| PITCH AND PUTT CAN MASCARO | [Fitxa 250](https://pitch.cat/lluis/Calendari2020/Calendari_2020_40.jpg) | http://www.canmascaro.com |
+| PITCH AND PUTT MAS TAPIOLAS | [Fitxa 248](https://pitch.cat/lluis/Calendari2020/Calendari_2020_50A.jpg) | http://www.hotelmastapiolas.com |
+| PITCH AND PUTT MAS TORRELLAS | [Fitxa 249](https://pitch.cat/lluis/Calendari2020/Calendari_2020_46.jpg) | http://www.pitchmastorrellas.com |
+| ROC 3 PITCH & PUTT G. | [Fitxa 143](https://pitch.cat/lluis/Calendari2020/Calendari_2020_14.jpg) | http://www.roc3.es |
+
+## Contactes verificats a la web actual
+
+- teia: +34935553700 · https://clubsaccura.es/teia-ca/pitch-and-putt
+- tennis-mora: +34937926371 · https://clubtennismora.com/ca/pitch-and-putt/
+- can-cuyas: +34936855566 · https://www.cancuyasclub.com/Contacto.html
+- canal-olimpic: +34936362896 ext. 4 · https://www.canalolimpic.cat/Pages/2-el_canal__contacte
+- valles: +34937259998 · https://vallesgolf.com/
+- lloret: +34972360216 · https://www.pitchandputtlloret.com/padel-lloret/es/contacto/
+- cambrils: +34977132011 · https://golfstarcambrils.se/ca/jugar/
+- mas-gurumbau: +34938124146 · https://www.masgurumbau.com/el-camp/
+- mas-pages: +34972561001 · https://www.maspages.com/el-camp
+- oller-del-mas: +34938352882 · https://innat.matchpoint.com.es/Pages/25-golf_innat_oller_del_mas
+- bellpuig: +34634070911 · https://golfurgellpitchandputt.com/es/contact
+- can-mascaro: +34935970184 · https://www.canmascaro.com/contacte/
+- castello: +34972156210 · https://golfcastello.com/ca/horari/
+- costa-daurada: +34977653361 · https://golfcostadaurada.com/pitch-putt/
+- mas-tapiolas: +34972837017 · https://www.hotelmastapiolas.com/ca/pitch-and-putt/
+- mas-torrellas: +34972836257 · https://mastorrellas.com/ca/mas-torrellas/pitchputt/
+- peralada: +34972538287 · https://www.golfperalada.com/en/pitch-and-putt
+- roc3: +34936562590 · https://www.roc3.es/
+
+## Estat i nous contactes
+
+- bonarea: +34973294212 · https://www.bonarea-sport.com/ca/public/Contact
+- mas-nou: +34972816727 · https://santacristina.cat/municipi/guia/club-golf-daro-mas-nou/
+- platja-daro: +34972819820 · https://www.catalunya.com/es/continguts/camps-golf/pitch-putt-platja-daro-17-15001-42
+- vendrell: +34977668031 · https://www.elvendrellturisme.com/es/recursos-turisticos/pitch-putt-el-vendrell/
+- bonmont: Club tancat el 2022; projecte de reobertura BonGolf. No s’ha verificat la reobertura del pitch & putt. · https://mont-roig.cat/actualitat/noticies/lajuntament-de-mont-roig-del-camp-celebra-el-rellancament-del-projecte-bonmont-reconvertit-ara-en-el-complex-residencial-turistic-i-esportiu-bongolf/
+- can-pascual: El consistori documenta el tancament des de la pandèmia i una cessió el 2023; reobertura no verificada. · https://sessions.arbucies.cat/junta-govern-local/2019-2023/20230419.pdf#page=8
