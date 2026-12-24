@@ -47,8 +47,8 @@ let u=await db.prepare('SELECT * FROM pp_users WHERE handle=?').bind(handle).fir
 if(p==='/api/logout'&&m==='POST'){const t=req.headers.get('Cookie')?.match(/(?:^|;\s*)pp_session=([a-f0-9]{64})(?:;|$)/)?.[1];if(t)await db.prepare('DELETE FROM pp_sessions WHERE token_hash=?').bind(await digest(t)).run();return json({ok:true},200,{'set-cookie':cookie('',0)})}
 const u=await user(req,db);if(!u)return err('Inicia sessió.',401);
 if(p==='/api/me'&&m==='GET')return json({user:u});
-if(p==='/api/reference'&&m==='GET'){const row=await db.prepare('SELECT reference_id FROM pp_preferences WHERE user_id=?').bind(u.id).first();return json({reference:row?.reference_id??null})}
-if(p==='/api/reference'&&m==='POST'){let b;try{b=await readBody(req)}catch{return err('Dades incorrectes.')};const id=b?.reference;if(typeof id!=='string'||!/^[a-z0-9][a-z0-9-]{0,99}$/.test(id))return err('Camp no vàlid.');await db.prepare('INSERT INTO pp_preferences(user_id,reference_id) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET reference_id=excluded.reference_id').bind(u.id,id).run();return json({reference:id})}
+if(p==='/api/reference'&&m==='GET'){const row=await db.prepare('SELECT reference_id FROM pp_preferences WHERE user_id=?').bind(u.id).first();return json({reference:row?.reference_id||null,saved:!!row})}
+if(p==='/api/reference'&&m==='POST'){let b;try{b=await readBody(req)}catch{return err('Dades incorrectes.')};const id=b?.reference;if(id!==null&&(typeof id!=='string'||!/^[a-z0-9][a-z0-9-]{0,99}$/.test(id)))return err('Camp no vàlid.');await db.prepare('INSERT INTO pp_preferences(user_id,reference_id) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET reference_id=excluded.reference_id').bind(u.id,id??'').run();return json({reference:id,saved:true})}
 
 
 if(p==='/api/members'&&m==='GET'){const q=normalize(url.searchParams.get('q')||'');if(q.length<2||q.length>40)return json({members:[]});const {results}=await db.prepare('SELECT id,name FROM pp_users WHERE id<>? AND instr(handle,?)>0 ORDER BY CASE WHEN handle=? THEN 0 ELSE 1 END,name LIMIT 20').bind(u.id,q,q).all();return json({members:results})}

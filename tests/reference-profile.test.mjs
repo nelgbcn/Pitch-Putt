@@ -1,0 +1,115 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const editorial=readFileSync(new URL('../public/club-editorial-v8.js',import.meta.url),'utf8');
+const js=editorial+'\n'+[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].map(x=>x[1]).filter(x=>x.trim()).join('\n');
+const workerCode=readFileSync(new URL('../src/worker.js',import.meta.url),'utf8');
+
+function frontendFixture(){
+  const storage=new Map(),remote=new Map(),calls=[];
+  let online=true;
+  const elements={},el=id=>elements[id]??(elements[id]={innerHTML:'',textContent:'',style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},appendChild(){},querySelector(){return null}});
+  const doc={getElementById:el,querySelector:el,querySelectorAll(){return[]},addEventListener(){},createElement(){return el('created')},body:el('body')};
+  const win={addEventListener(){},scrollTo(){},location:{href:'http://localhost/'}};
+  const ls={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+  const transport=async(id,path,body)=>{
+    if(!online)throw Error('offline');
+    assert.equal(path,'reference');
+    calls.push({id,path,body});
+    if(body===undefined)return {reference:remote.get(id)??null,saved:remote.has(id)};
+    remote.set(id,body.reference);return {reference:body.reference,saved:true};
+  };
+  const make=()=>new Function('document','window','localStorage','sessionStorage','navigator','location','setTimeout','clearTimeout','setInterval','clearInterval','fetch','alert','confirm','console','transport',js+`
+    render=()=>{};
+    api=(path,body)=>transport(account?.id,path,body);
+    return {
+      login(u){switchScope(u);sessionVerified=!!u;},
+      set(id){setReference(id)},
+      sync(){return syncReference()},
+      panel(){return referencePanel()},
+      shortcut(){home();return main.innerHTML},
+      read(){return referenceId},
+      pending(){return scopeId?pendingReference(scopeId):null}
+    };
+  `)(doc,win,ls,ls,{},win.location,()=>0,()=>{},()=>0,()=>{},async()=>({ok:false}),()=>{},()=>true,{log(){},error(){}},transport);
+  return {make,storage,remote,calls,offline(v){online=!v}};
+}
+const nextTick=()=>new Promise(resolve=>setImmediate(resolve));
+const A={id:'player-a',name:'Manel'},B={id:'player-b',name:'Marc'};
+
+test('separate and editable reference courses, neutral defaults, existing values and guest preference survive reload',async()=>{
+  const f=frontendFixture();let app=f.make();
+  app.login(A);await app.sync();
+  assert.equal(app.read(),null);
+  assert.equal(f.remote.has(A.id),false);
+  assert.match(app.panel(),/Cap camp de referència/);
+  assert.match(app.shortcut(),/Tria el teu camp/);
+  app.set('sant-cebria');await nextTick();
+  assert.equal(f.remote.get(A.id),'sant-cebria');
+  app.login(B);await app.sync();
+  assert.equal(app.read(),null);
+  app.set('gualta');await nextTick();
+  assert.equal(f.remote.get(B.id),'gualta');
+  assert.equal(f.remote.get(A.id),'sant-cebria');
+  assert.match(app.shortcut(),/detail\('gualta'\)/);
+  app=f.make();app.login(A);await app.sync();
+  assert.equal(app.read(),'sant-cebria');
+  app.login(B);await app.sync();assert.equal(app.read(),'gualta');
+  app.set(null);await nextTick();
+  assert.equal(f.remote.has(B.id),true);assert.equal(f.remote.get(B.id),null);
+  f.storage.set('pitch:user:player-b:reference',JSON.stringify('gualta'));
+  app=f.make();app.login(B);await app.sync();assert.equal(app.read(),null);
+  app.login(A);await app.sync();assert.equal(app.read(),'sant-cebria');
+  app.login(null);app.set('teia');assert.equal(app.read(),'teia');
+  assert.equal(f.remote.get(A.id),'sant-cebria');assert.equal(f.remote.get(B.id),null);
+  app=f.make();app.login(null);assert.equal(app.read(),'teia');
+});
+test('offline clearing is queued and wins over a prior server selection',async()=>{
+  const f=frontendFixture();f.remote.set(A.id,'sant-cebria');
+  let app=f.make();app.login(A);await app.sync();assert.equal(app.read(),'sant-cebria');
+  f.offline(true);app.set(null);await nextTick();
+  assert.equal(app.read(),null);assert.deepEqual(app.pending(),{has:true,value:null});
+  assert.equal(f.remote.get(A.id),'sant-cebria');
+  app=f.make();app.login(A);assert.equal(app.read(),null);
+  f.offline(false);await app.sync();assert.equal(f.remote.get(A.id),null);
+  assert.deepEqual(app.pending(),{has:false,value:null});
+});
+test('legacy saved local reference migrates only for its own account',async()=>{
+  const f=frontendFixture();f.storage.set('pitch:user:player-a:reference',JSON.stringify('teia'));
+  const app=f.make();app.login(A);await app.sync();assert.equal(f.remote.get(A.id),'teia');
+  app.login(B);await app.sync();assert.equal(app.read(),null);assert.equal(f.remote.has(B.id),false);
+});
+
+test('worker API scopes reads and writes to authenticated user and preserves explicit clear',async()=>{
+  class Resp{constructor(body,o={}){this.body=body;this.status=o.status??200;this.headers=o.headers||{}}async json(){return JSON.parse(this.body)}}
+  const prefs=new Map(),calls=[];
+  const tokenA='61'.repeat(64),tokenB='62'.repeat(64);
+  const fakeCrypto={subtle:{digest:async(_,x)=>x}};
+  const db={prepare(q){return {bind(...args){calls.push([q,args]);return {
+    first:async()=>{
+      if(q.includes('pp_sessions s JOIN pp_users'))return args[0]===tokenA?A:args[0]===tokenB?B:null;
+      if(q.includes('SELECT reference_id'))return prefs.has(args[0])?{reference_id:prefs.get(args[0])}:null;
+      throw Error('unexpected select: '+q);
+    },
+    run:async()=>{if(q.includes('INSERT INTO pp_preferences')){prefs.set(args[0],args[1]);return {success:true}}throw Error('unexpected mutation: '+q)}
+  }}}},batch:async()=>[]};
+  const worker=new Function('Response','URL','TextEncoder','crypto','console',workerCode.replace('export default','return'))(Resp,URL,TextEncoder,fakeCrypto,{error(){}});
+  async function req(user,method,body){let headers=new Headers({Origin:'https://example.test'});if(user)headers.set('Cookie','pp_session='+(user==='A'?'a':'b').repeat(64));return worker.fetch({url:'https://example.test/api/reference',method,headers,text:async()=>JSON.stringify(body)},{DB:db})}
+  assert.deepEqual(await (await req('A','GET')).json(),{reference:null,saved:false});
+  assert.deepEqual(await (await req('B','GET')).json(),{reference:null,saved:false});
+  assert.equal((await req('A','POST',{reference:'sant-cebria',user_id:B.id})).status,200);
+  assert.equal(prefs.get(A.id),'sant-cebria');assert.equal(prefs.has(B.id),false);
+  assert.equal((await req('B','POST',{reference:'gualta'})).status,200);
+  assert.equal((await (await req('A','GET')).json()).reference,'sant-cebria');
+  assert.equal((await (await req('B','GET')).json()).reference,'gualta');
+  assert.equal((await req('B','POST',{reference:null})).status,200);
+  assert.equal(prefs.get(B.id),'');
+  assert.deepEqual(await (await req('B','GET')).json(),{reference:null,saved:true});
+  assert.equal((await (await req('A','GET')).json()).reference,'sant-cebria');
+  assert.equal((await req('B','POST',{reference:'<>'})).status,400);
+  assert.equal((await req(null,'GET')).status,401);
+  assert.equal(calls.filter(([q])=>q.includes('INSERT INTO pp_preferences')).length,3);
+  assert.equal(calls.some(([q])=>/\b(?:INSERT|UPDATE|DELETE)\b.*pp_cards/.test(q)),false);
+});
