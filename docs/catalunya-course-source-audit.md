@@ -227,3 +227,55 @@ Lloret: les 18 previsualitzacions de Morris són imatges 3D pròpies del proveï
 
 
 Fornells i bonÀrea: 18 observacions visuals específiques per a cada recorregut, revisades en les 36 ortofotos individuals. Només s'hi descriuen els arbres, aigua, camins o configuració de terreny visibles en la fotografia, amb la direcció de joc orientativa. No s'assignen obstacles reglamentaris, fora de límits, pendents de green ni posicions de bandera que no estiguin documentades. Etiquetades explícitament com a **lectura visual de l'ortofoto, no descripció oficial del club** a la guia i durant la partida.
+
+
+## Can Mascaró: targeta recuperada i contrastada
+
+[Targeta original arxivada (2019)](https://web.archive.org/web/20190406092103id_/http://canmascaro.com/wp-content/uploads/2015/11/tarjeta-campo00.jpg) llegida visualment: els 18 valors de metres i 18 HCP coincideixen exactament amb [Hole19](https://www.hole19golf.com/courses/pitch-putt-can-mascaro). Suma 1.434 m (la targeta original diu metres i Hole19 etiqueta la capçalera inconsistentment amb 'yds'); el [Consorci de Turisme](https://www.turismebaixllobregat.com/es/organizarte/deportes/pitchputt-can-mascaro) anuncia 1.440 m. Es conserva la distància documentada per forat, sense modificar dades per quadrar el total. La pàgina antiga del club amb el mapa definitiu s'ha recuperat, però la imatge `mapacamp-definitiu.jpg` no s'ha pogut recuperar de l'arxiu ni del domini actual (404). No s'incorpora cap mapa inventat. Can Cuyàs: el JPG arxivat de 2021 correspon només a l'accés alternatiu al recinte durant la festa major. El mapa antic de 9 greens no s'ha identificat inequívocament com a ruta P&P; no es publica com a plànol vigent.
+
+## Recompte final del catàleg català (codi, no desplegament)
+
+36 fitxes catalanes, incloses Bonmont i Can Pascual (activitat actual no confirmada). 15 mapes generals visuals (11 del club/recuperats, 4 ortofotos orientatives). Sant Cebrià té a més el dibuix històric separat. 17 fitxes amb 18/18 mapes o retalls, 18 amb 18/18 si s'inclou Vallès (fotos); 17 fitxes amb 18 visuals de mapa, 18 distàncies i 18 notes, 15 d'aquestes també amb mapa general. No s'han de considerar totes oficials/completes: alguns retalls de zones o greens compartits, ortofotos orientatives i notes d'interpretació visual. 18 fitxes amb 18 notes (2 noves amb interpretació visual explícita), 32 amb 18 metres i 34 amb telèfon. Queden 21 sense mapa general, dues d'activitat no confirmada. La llista següent substitueix els recomptes anteriors.
+
+| Camp | Mapa general | Visuals mapes/retalls | Notes | Metres | Observacions |
+|---|---|---:|---:|---:|---|
+| Sant Cebrià | Ortofoto orientativa | 18/18 | 18/18 | 18/18 |  Dibuix històric separat. |
+| Barcelona – Teià | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Par3 Pitch & Putt Gualta | Plànol font | 18/18 | 18/18 | 18/18 |  |
+| HCP1 | Plànol font | 18/18 | 18/18 | 18/18 |  |
+| Pitch & Putt Vallromanes | Vector des del club | 18/18 | 18/18 | 18/18 |  17 diagrames + 1 retall original; ruta blava separada. |
+| Pitch & Putt Badalona | Pendent | 0/18 | 0/18 | 9/18 |  |
+| Tennis Mora Pitch & Putt | Plànol font | 18/18 | 18/18 | 18/18 |  |
+| Pitch & Putt Montseny | Plànol font | 18/18 | 18/18 | 18/18 |  |
+| Pitch & Putt La Garriga | Plànol font | 18/18 | 18/18 | 18/18 |  Zones del plànol, no trajectòries aïllades. |
+| Can Cuyàs Golf i Pitch & Putt | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Canal Olímpic de Catalunya | Pendent | 0/18 | 0/18 | 9/18 |  |
+| Bonmont Pitch & Putt | Pendent | 0/18 | 0/18 | 18/18 | Club tancat el 2022; projecte de reobertura BonGolf. No s’ha verificat la reobertura del pitch & putt. |
+| El Vallès Golf – Pitch & Putt | Pendent | 0/18 | 0/18 | 18/18 |  18 fotos, no mapes. |
+| Golf Lloret – Pitch & Putt | Pendent | 0/18 | 0/18 | 18/18 |  |
+| GolfStar Cambrils | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Mas Gurumbau | Plànol font | 18/18 | 18/18 | 18/18 |  |
+| Mas Pagès | Pendent | 18/18 | 18/18 | 18/18 |  |
+| Oller del Mas | Pendent | 0/18 | 18/18 | 18/18 |  |
+| Golf Urgell – Bellpuig | Pendent | 0/18 | 0/18 | 18/18 |  Font geomètrica no fiable per a totes 18 posicions. |
+| BonÀrea Pitch & Putt | Ortofoto orientativa | 18/18 | 18/18 | 18/18 | Notes visuals, no oficials. |
+| Can Mascaró | Pendent | 0/18 | 2/18 | 18/18 |  Targeta 18/18 recuperada; mapa no. |
+| Can Pascual | Pendent | 0/18 | 0/18 | 0/18 | El consistori documenta el tancament des de la pandèmia i una cessió el 2023; reobertura no verificada. |
+| Can Rafel | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Castelló Empuriabrava | Plànol font | 18/18 | 18/18 | 18/18 |  |
+| Costa Daurada | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Pitch & Putt Fornells | Ortofoto orientativa | 18/18 | 18/18 | 18/18 | Notes visuals, no oficials. |
+| Pitch & Putt Franciac | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Pitch & Putt Lleida | Ortofoto orientativa | 18/18 | 18/18 | 18/18 |  |
+| Mas Nou Pitch & Putt | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Mas Tapiolas | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Mas Torrellas | Plànol font | 18/18 | 18/18 | 18/18 |  Nou greens compartits. |
+| Pitch & Putt Peralada | Plànol font | 18/18 | 18/18 | 18/18 |  |
+| Portal del Roc | Plànol font | 18/18 | 18/18 | 18/18 |  |
+| Pitch & Putt Platja d’Aro | Pendent | 0/18 | 0/18 | 0/18 |  |
+| Pitch & Putt El Vendrell | Pendent | 0/18 | 1/18 | 18/18 |  |
+| Roc 3 Pitch & Putt | Pendent | 18/18 | 18/18 | 18/18 |  |
+
+**Verificació 24/12:** prova real Chromium a 430 × 932 des de la pàgina d'entrada en una còpia del commit `e1b9abca93564415997566d3508507b082ba9d4c`: es carreguen els 54 SVG nous de Fornells, Lleida i bonÀrea, es mostren 18 posicions, s'obre el mapa general i s'amplia fins 200% amb desplaçament; Lleida 1 mostra 85 m / HCP15; Fornells/bonÀrea indiquen lectura visual; Vallromanes carrega les dues ampliacions vectorials i el JPG original. Zero errors JavaScript. Prova separada anterior del commit Sant Cebrià/Peralada: 18 SVG Sant Cebrià, zoom i JPG Peralada correctes. L'API d'autenticació s'ha bloquejat en aquesta prova local per no tocar producció. **Cap desplegament en producció verificat**; cal autorització del compte Cloudflare i `wrangler deploy`, seguit de comprovació web i PWA real. No s'ha contactat cap club.
+
+La targeta de Can Mascaró es mostra com a retall llegible de l'original arxivat a `public/maps/can-mascaro-scorecard.jpg` (1800 × 174), amb la font i la discrepància de totals explícites.
