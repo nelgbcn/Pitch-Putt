@@ -173,3 +173,20 @@ La captura actual aportada per Manel mostra el mateix plànol general que l'arxi
 - 18: https://web.archive.org/web/20181130203926id_/http://pitchandputtvallromanes.com/wp-content/uploads/2017/07/18-1.jpg
 
 Sant Cebrià: les notes dels 18 forats s'han confrontat amb la captura de la taula oficial actual i ampliat els matisos pràctics. Peralada: els 9 diagrames de doble tee originals segueixen vinculats a les 18 sortides, tal com mostra la captura del tee 4/13 (87/108 m). S'ha incorporat zoom amb controls +/− i desplaçament del mapa per facilitar-ne la consulta al mòbil. Recompte de plànols generals actuals verificats: 11 (més el plànol històric de Sant Cebrià); Vallromanes ara sí amb visual per a les 18 posicions, diferenciant els 17 diagrames i el retall del forat 5.
+
+
+## Sant Cebrià: cartografia visual 2025 d'alta qualitat i 18 forats
+
+La fitxa actual no publica un plànol oficial numerat recuperable. S'ha produït una cartografia pròpia basada **en imatge aèria real**, no en una il·lustració inventada: ortofoto territorial de 25 cm del 2025 (ICGC, llicència CC BY 4.0), [servei oficial WMS](https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms), capa ortofoto_25cm_color_2025. En total, un mapa general amb els 18 números i 18 ortofotos verticals individuals orientades amb la sortida a baix. El vector es manté llegible amb el zoom. Els dos mapes usen un marc 3857 de 289760,5102708,290190,5103280 (general, 1800 × 2394) i 289710,5102655,290225,5103315 (retalls, 2100 × 2691), sobre ortofoto real del mateix any. Les imatges inclouen atribució i dades CAT/EPPA del club.
+
+Posicions **orientatives**, no geodèsiques certificades, procedents de la línia sortida–green publicada a la [fitxa pública Morris Golf](https://morris.golf/courses/pitch-y-putt-sant-cebria), projectades a EPSG:3857 amb els BBOX públics de cada ortofoto i contrastades a mà sobre la imatge ICGC. S'han verificat visualment les 18 posicions en la ortofoto (greens, arbres, llacs, búnquers visibles) i els 18 números/descripcions amb el web oficial del club. Les longituds en línia recta corregides aproximadament per cos(latitud) són diferents de les distàncies de targeta entre 0,5 i 11,4 m. Per tant, les fitxes només mostren distàncies oficials de targeta; no es dedueixen distàncies GPS ni la posició EPPA, que no s'ha pogut verificar. Dades de referència de cada forat: `docs/sant-cebria-2025-coordinates.json`. L'OSM API consultada a la zona no contenia elements golf numerats i Overpass no va respondre. Aquest mapa **no és un plànol oficial del club**, sinó cartografia orientativa pròpia amb dades públiques/fotografia oficial. El dibuix històric es conserva separat.
+
+Renderització i revisió visual: 19 mapes SVG verificats en Chromium. El plànol general conté números vectorials, trajectòries i llegenda; cada fitxa individual conserva la fotografia real i les etiquetes sortida/green orientatives. El total ACPP suma 1.414 m per forats; el club anuncia 1.413 m (discrepància de 1 m); EPPA suma 1.200 m. S'ha conservat el recompte exactament per forat sense ajustar cap dada.
+
+## Peralada: material oficial local
+
+Recuperats amb HTTP 200 i verificats visualment els nou diagrames originals (tees 1/10 a 9/18) i plànol general 1920 × 1126. S'han desat els originals al projecte per evitar l'error que es produïa en el navegador de prova quan carregava les imatges externes. La imatge de cada forat conserva els dos tees, els obstacles i les distàncies originals.
+
+## Verificació funcional anterior
+
+Vallromanes: prova real Chromium a 430 × 932. La pàgina de camp no comença una partida automàticament; forats 14 i 5 carreguen els recursos locals i la distància/HCP correctes; el mapa general carrega a 1576 × 772 i el visor augmenta de 100% a 200% amb desplaçament i retorna a 100%. Prova del JavaScript real (inclòs fitxer editorial) també ha validat forat 5 (etiqueta de retall), forat 14 (120 m), rutes del mapa, Peralada forat 4 (87 m) i Sant Cebrià forat 7. Captures de prova separades desades a Library, no equivalen a producció publicada.
