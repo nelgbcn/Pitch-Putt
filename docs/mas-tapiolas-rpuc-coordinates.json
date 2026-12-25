@@ -1,0 +1,683 @@
+{
+  "project": {
+    "url": "https://planejamenturbanisme.territori.gencat.cat/RPUC-portal/rest/consulta/documents?documentId=290147&downloadType=inline&idioma=ca",
+    "documentId": 290147,
+    "case": "2015/057307/G",
+    "pages": [
+      240,
+      241
+    ],
+    "date": "2015-12",
+    "approved": "2016-10-07",
+    "note": "Official project established after 2015 opening; no certified GPS positions."
+  },
+  "ortho": {
+    "layer": "ortofoto_25cm_color_2025",
+    "license": "CC BY 4.0",
+    "provider": "ICGC",
+    "bbox_EPSG3857": [
+      329580,
+      5133350,
+      330130,
+      5134050
+    ],
+    "size": [
+      2200,
+      2800
+    ]
+  },
+  "fit": {
+    "anchor_holes": [
+      1,
+      2,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      18
+    ],
+    "rms_m": 1.48,
+    "matrix": [
+      [
+        1.1844181725075376,
+        0.009058276378342892
+      ],
+      [
+        0.016007048827527237,
+        1.178674853508744
+      ],
+      [
+        -450.883307477411,
+        -92.92060153833754
+      ]
+    ],
+    "fit_source_pixels_origin_offset_in_expanded_ortho": [
+      200,
+      300
+    ]
+  },
+  "scorecard_sources": [
+    "https://www.golfplayer.es/tarjeta/infocampo.asp?campo=627",
+    "https://flyawaygolf.com/es/golfs/pitch-putt-mas-tapiolas",
+    "https://www.mypitchandputt.com/ca/courses/mas-tapiolas"
+  ],
+  "holes": [
+    {
+      "n": 1,
+      "project_pixels_240": {
+        "tee": [
+          760,
+          104
+        ],
+        "green": [
+          1050,
+          340
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          650.94,
+          336.55
+        ],
+        "green": [
+          1000.0,
+          605.0
+        ]
+      },
+      "tee_3857_approx": [
+        329742.73,
+        5133965.86
+      ],
+      "green_3857_approx": [
+        329830.0,
+        5133898.75
+      ],
+      "distance_geom_approx_m": 82.0,
+      "scorecard_m": 81,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 2,
+      "project_pixels_240": {
+        "tee": [
+          1167,
+          425
+        ],
+        "green": [
+          1540,
+          450
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1138.14,
+          718.59
+        ],
+        "green": [
+          1585.0,
+          755.0
+        ]
+      },
+      "tee_3857_approx": [
+        329864.53,
+        5133870.35
+      ],
+      "green_3857_approx": [
+        329976.25,
+        5133861.25
+      ],
+      "distance_geom_approx_m": 83.5,
+      "scorecard_m": 84,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 3,
+      "project_pixels_240": {
+        "tee": [
+          1652,
+          445
+        ],
+        "green": [
+          1750,
+          649
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1712.9,
+          746.55
+        ],
+        "green": [
+          1832.24,
+          987.89
+        ]
+      },
+      "tee_3857_approx": [
+        330008.22,
+        5133863.36
+      ],
+      "green_3857_approx": [
+        330038.06,
+        5133803.03
+      ],
+      "distance_geom_approx_m": 50.2,
+      "scorecard_m": 51,
+      "green_center_method": "transformed from 2015 project (partly tree-obscured)"
+    },
+    {
+      "n": 4,
+      "project_pixels_240": {
+        "tee": [
+          1585,
+          630
+        ],
+        "green": [
+          1210,
+          562
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1636.5,
+          964.0
+        ],
+        "green": [
+          1145.0,
+          870.0
+        ]
+      },
+      "tee_3857_approx": [
+        329989.13,
+        5133809.0
+      ],
+      "green_3857_approx": [
+        329866.25,
+        5133832.5
+      ],
+      "distance_geom_approx_m": 93.2,
+      "scorecard_m": 98,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 5,
+      "project_pixels_240": {
+        "tee": [
+          1258,
+          651
+        ],
+        "green": [
+          1572,
+          712
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1249.54,
+          985.79
+        ],
+        "green": [
+          1625.0,
+          1066.0
+        ]
+      },
+      "tee_3857_approx": [
+        329892.38,
+        5133803.55
+      ],
+      "green_3857_approx": [
+        329986.25,
+        5133783.5
+      ],
+      "distance_geom_approx_m": 71.5,
+      "scorecard_m": 74,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 6,
+      "project_pixels_240": {
+        "tee": [
+          1654,
+          689
+        ],
+        "green": [
+          1707,
+          940
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1719.17,
+          1034.17
+        ],
+        "green": [
+          1785.97,
+          1330.5
+        ]
+      },
+      "tee_3857_approx": [
+        330009.79,
+        5133791.46
+      ],
+      "green_3857_approx": [
+        330026.49,
+        5133717.38
+      ],
+      "distance_geom_approx_m": 56.6,
+      "scorecard_m": 58,
+      "green_center_method": "transformed from 2015 project (partly tree-obscured)"
+    },
+    {
+      "n": 7,
+      "project_pixels_240": {
+        "tee": [
+          1551,
+          970
+        ],
+        "green": [
+          1243,
+          786
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1601.68,
+          1364.44
+        ],
+        "green": [
+          1232.0,
+          1145.0
+        ]
+      },
+      "tee_3857_approx": [
+        329980.42,
+        5133708.89
+      ],
+      "green_3857_approx": [
+        329888.0,
+        5133763.75
+      ],
+      "distance_geom_approx_m": 80.1,
+      "scorecard_m": 82,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 8,
+      "project_pixels_240": {
+        "tee": [
+          1247,
+          926
+        ],
+        "green": [
+          1519,
+          1074
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1240.91,
+          1309.83
+        ],
+        "green": [
+          1560.0,
+          1480.0
+        ]
+      },
+      "tee_3857_approx": [
+        329890.23,
+        5133722.54
+      ],
+      "green_3857_approx": [
+        329970.0,
+        5133680.0
+      ],
+      "distance_geom_approx_m": 67.4,
+      "scorecard_m": 70,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 9,
+      "project_pixels_240": {
+        "tee": [
+          1464,
+          1159
+        ],
+        "green": [
+          1225,
+          1031
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1501.66,
+          1586.42
+        ],
+        "green": [
+          1218.0,
+          1430.0
+        ]
+      },
+      "tee_3857_approx": [
+        329955.41,
+        5133653.39
+      ],
+      "green_3857_approx": [
+        329884.5,
+        5133692.5
+      ],
+      "distance_geom_approx_m": 60.4,
+      "scorecard_m": 62,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 10,
+      "project_pixels_240": {
+        "tee": [
+          1158,
+          901
+        ],
+        "green": [
+          935,
+          848
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1135.1,
+          1279.55
+        ],
+        "green": [
+          881.0,
+          1224.0
+        ]
+      },
+      "tee_3857_approx": [
+        329863.77,
+        5133730.11
+      ],
+      "green_3857_approx": [
+        329800.25,
+        5133744.0
+      ],
+      "distance_geom_approx_m": 48.5,
+      "scorecard_m": 51,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 11,
+      "project_pixels_240": {
+        "tee": [
+          866,
+          873
+        ],
+        "green": [
+          1155,
+          1140
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          788.8,
+          1243.91
+        ],
+        "green": [
+          1132.0,
+          1564.0
+        ]
+      },
+      "tee_3857_approx": [
+        329777.2,
+        5133739.02
+      ],
+      "green_3857_approx": [
+        329863.0,
+        5133659.0
+      ],
+      "distance_geom_approx_m": 87.4,
+      "scorecard_m": 90,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 12,
+      "project_pixels_240": {
+        "tee": [
+          1089,
+          1317
+        ],
+        "green": [
+          934,
+          1572
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1060.03,
+          1769.26
+        ],
+        "green": [
+          875.0,
+          2068.0
+        ]
+      },
+      "tee_3857_approx": [
+        329845.01,
+        5133607.69
+      ],
+      "green_3857_approx": [
+        329798.75,
+        5133533.0
+      ],
+      "distance_geom_approx_m": 65.5,
+      "scorecard_m": 65,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 13,
+      "project_pixels_240": {
+        "tee": [
+          768,
+          1433
+        ],
+        "green": [
+          885,
+          1230
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          681.69,
+          1903.08
+        ],
+        "green": [
+          817.02,
+          1664.87
+        ]
+      },
+      "tee_3857_approx": [
+        329750.42,
+        5133574.23
+      ],
+      "green_3857_approx": [
+        329784.25,
+        5133633.78
+      ],
+      "distance_geom_approx_m": 51.0,
+      "scorecard_m": 59,
+      "green_center_method": "transformed from 2015 project (partly tree-obscured)"
+    },
+    {
+      "n": 14,
+      "project_pixels_240": {
+        "tee": [
+          800,
+          1078
+        ],
+        "green": [
+          648,
+          1370
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          713.91,
+          1484.94
+        ],
+        "green": [
+          541.0,
+          1827.0
+        ]
+      },
+      "tee_3857_approx": [
+        329758.48,
+        5133678.77
+      ],
+      "green_3857_approx": [
+        329715.25,
+        5133593.25
+      ],
+      "distance_geom_approx_m": 71.4,
+      "scorecard_m": 74,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 15,
+      "project_pixels_240": {
+        "tee": [
+          559,
+          1265
+        ],
+        "green": [
+          650,
+          905
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          431.46,
+          1703.17
+        ],
+        "green": [
+          538.0,
+          1279.0
+        ]
+      },
+      "tee_3857_approx": [
+        329687.86,
+        5133624.21
+      ],
+      "green_3857_approx": [
+        329714.5,
+        5133730.25
+      ],
+      "distance_geom_approx_m": 81.5,
+      "scorecard_m": 81,
+      "green_center_method": "visual center in 2025 ortho"
+    },
+    {
+      "n": 16,
+      "project_pixels_240": {
+        "tee": [
+          806,
+          763
+        ],
+        "green": [
+          1077,
+          650
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          715.97,
+          1113.71
+        ],
+        "green": [
+          1035.14,
+          982.97
+        ]
+      },
+      "tee_3857_approx": [
+        329758.99,
+        5133771.57
+      ],
+      "green_3857_approx": [
+        329838.78,
+        5133804.26
+      ],
+      "distance_geom_approx_m": 64.3,
+      "scorecard_m": 69,
+      "green_center_method": "transformed from 2015 project (partly tree-obscured)"
+    },
+    {
+      "n": 17,
+      "project_pixels_240": {
+        "tee": [
+          1053,
+          511
+        ],
+        "green": [
+          780,
+          581
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          1004.49,
+          818.92
+        ],
+        "green": [
+          682.26,
+          898.95
+        ]
+      },
+      "tee_3857_approx": [
+        329831.12,
+        5133845.27
+      ],
+      "green_3857_approx": [
+        329750.57,
+        5133825.26
+      ],
+      "distance_geom_approx_m": 61.9,
+      "scorecard_m": 75,
+      "green_center_method": "transformed from 2015 project (partly tree-obscured)"
+    },
+    {
+      "n": 18,
+      "project_pixels_240": {
+        "tee": [
+          615,
+          488
+        ],
+        "green": [
+          820,
+          236
+        ]
+      },
+      "ortho_pixels": {
+        "tee": [
+          485.35,
+          787.84
+        ],
+        "green": [
+          712.0,
+          496.0
+        ]
+      },
+      "tee_3857_approx": [
+        329701.34,
+        5133853.04
+      ],
+      "green_3857_approx": [
+        329758.0,
+        5133926.0
+      ],
+      "distance_geom_approx_m": 68.8,
+      "scorecard_m": 70,
+      "green_center_method": "visual center in 2025 ortho"
+    }
+  ]
+}

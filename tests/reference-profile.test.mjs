@@ -158,3 +158,14 @@ test('Can Mascaró 2014 project is shown with historical card but never as gamep
  assert.equal(a.m.additionalLayouts.length,18);
  assert.ok(readFileSync(new URL('../public'+a.m.historicProject,import.meta.url)).length>10000);
 });
+
+test('Mas Tapiolas 18 distinct mapped visuals and published distances, uncertainty explicit',()=>{
+ const app=frontendFixture().make();
+ const a=app.course('mas-tapiolas','ACPP',1);
+ assert.equal(a.coverage.maps,18); assert.equal(a.coverage.distances,18); assert.equal(a.coverage.notes,18);
+ assert.equal(new Set(a.m.holeMaps).size,18);assert.equal(a.m.meters.reduce((s,n)=>s+n,0),1294);
+ assert.match(a.m.holeMapNote,/RPUC/); assert.match(a.map,/Traçats 13 i 17 amb menor precisió/);
+ for(let i=1;i<=18;i++){ const b=app.course('mas-tapiolas','ACPP',i);assert.match(b.html,new RegExp('Plànol individual del forat '+i+'["]')); assert.ok(readFileSync(new URL('../public'+b.m.holeMaps[i-1],import.meta.url)).length>10000); }
+ assert.match(app.course('mas-tapiolas','ACPP',17).html,/75 m/);assert.match(app.course('mas-tapiolas','ACPP',17).html,/discrepància geomètrica de 13 m/);
+ assert.equal(a.m.eppaMeters,undefined);assert.ok(!a.m.handicap);
+});
