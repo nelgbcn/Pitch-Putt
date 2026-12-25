@@ -149,3 +149,12 @@ test('Can Pascual plans are historical reference only and current aerial is not 
  assert.doesNotMatch(a.html,/Plànol individual del forat 1/);
  for(const v of a.m.additionalLayouts) assert.ok(readFileSync(new URL('../public'+v.url,import.meta.url)).length>10000);
 });
+
+test('Can Mascaró 2014 project is shown with historical card but never as gameplay geometry',()=>{
+ const a=frontendFixture().make().course('can-mascaro','ACPP',1);
+ assert.equal(a.coverage.maps,0); assert.equal(a.coverage.distances,0);
+ assert.match(a.html,/Projecte original de 2014 · no vigent/);
+ assert.match(a.html,/Document original RPUC/);
+ assert.equal(a.m.additionalLayouts.length,18);
+ assert.ok(readFileSync(new URL('../public'+a.m.historicProject,import.meta.url)).length>10000);
+});
