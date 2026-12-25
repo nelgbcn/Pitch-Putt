@@ -31,7 +31,8 @@ function frontendFixture(){
       panel(){return referencePanel()},
       shortcut(){home();return main.innerHTML},
       read(){return referenceId},
-      pending(){return scopeId?pendingReference(scopeId):null}
+      pending(){return scopeId?pendingReference(scopeId):null},
+      course(id,route,n){const c=courses.find(x=>x.id===id);analysisRoute=route;guideHole=n-1;return {m:photo(c),coverage:holeCoverage(c),html:auditHolePicker(c)}},
     };
   `)(doc,win,ls,ls,{},win.location,()=>0,()=>{},()=>0,()=>{},async()=>({ok:false}),()=>{},()=>true,{log(){},error(){}},transport);
   return {make,storage,remote,calls,offline(v){online=!v}};
@@ -112,4 +113,19 @@ test('worker API scopes reads and writes to authenticated user and preserves exp
   assert.equal((await req(null,'GET')).status,401);
   assert.equal(calls.filter(([q])=>q.includes('INSERT INTO pp_preferences')).length,3);
   assert.equal(calls.some(([q])=>/\b(?:INSERT|UPDATE|DELETE)\b.*pp_cards/.test(q)),false);
+});
+
+
+test('Badalona official paired green photos and exact lengths do not count as individual maps',()=>{
+ const app=frontendFixture().make();
+ const a=app.course('badalona','ACPP',14);
+ assert.equal(a.m.meters.reduce((s,n)=>s+n,0),1309);
+ assert.equal(a.m.eppaMeters.reduce((s,n)=>s+n,0),1168);
+ assert.equal(a.m.greenMeters.reduce((s,n)=>s+n,0),1309);
+ assert.equal(a.coverage.maps,0); assert.equal(a.coverage.photos,18); assert.equal(a.coverage.distances,18);
+ assert.equal(new Set(Object.values(a.m.holePhotos)).size,9);
+ for(let n=1;n<=9;n++) {assert.equal(a.m.holePhotos[n],a.m.holePhotos[n+9]);const path=a.m.holePhotos[n]; assert.ok(readFileSync(new URL('../public'+path,import.meta.url)).length>10000);}
+ assert.match(a.html,/Foto oficial de la parella de tees 5\/14/);assert.match(a.html,/no és un plànol/);
+ assert.match(a.html,/Índex no documentat/);
+ const b=app.course('badalona','EPPA',7);assert.match(b.html,/Forat 7 · Par 3<\/h3><strong>52 m/);
 });
