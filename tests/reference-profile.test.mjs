@@ -169,3 +169,36 @@ test('Mas Tapiolas 18 distinct mapped visuals and published distances, uncertain
  assert.match(app.course('mas-tapiolas','ACPP',17).html,/75 m/);assert.match(app.course('mas-tapiolas','ACPP',17).html,/discrepància geomètrica de 6 m/);
  assert.equal(a.m.eppaMeters,undefined);assert.ok(!a.m.handicap);
 });
+
+test('El Vendrell: 18 documented green zones, three verified cards, no invented exact tees',()=>{
+ const app=frontendFixture().make(),a=app.course('vendrell','ACPP',9);
+ assert.equal(a.m.meters.reduce((s,n)=>s+n,0),1600);
+ assert.equal(a.m.eppaMeters.reduce((s,n)=>s+n,0),1198);
+ assert.equal(a.m.blauMeters.reduce((s,n)=>s+n,0),1315);
+ assert.equal(a.m.eppaHandicap[10],12);assert.equal(a.m.eppaHandicap[14],11);
+ for(const key of ['handicap','eppaHandicap','blauHandicap'])assert.deepEqual([...a.m[key]].sort((x,y)=>x-y),Array.from({length:18},(_,i)=>i+1));
+ assert.equal(a.coverage.maps,0);assert.equal(a.coverage.zones,18);assert.equal(a.coverage.complete,0);assert.equal(a.coverage.notes,18);
+ assert.match(a.html,/Forat 9 · Par 3<\/h3><strong>98 m/);
+ assert.match(a.html,/82 m a la targeta/);
+ assert.match(a.html,/sortida actual no està certificada/);
+ assert.match(a.html,/video controls playsinline muted preload="metadata"/);
+ assert.match(a.map,/Vistes de zona per forat/);
+ assert.match(a.map,/Font de la numeració/);
+ for(let i=1;i<=18;i++){
+  const path=a.m.holeZones[i-1];const svg=readFileSync(new URL('../public'+path,import.meta.url),'utf8');
+  assert.match(svg,/Green identificat · sortida actual no certificada/);
+  assert.match(svg,/Ortofoto territorial ICGC 2025/);
+  assert.match(app.course('vendrell','BLAU',i).html,new RegExp('Forat '+i+' · Par 3</h3><strong>'+a.m.blauMeters[i-1]+' m'));
+ }
+ assert.match(app.course('vendrell','EPPA',11).html,/Índex 12/);
+ assert.match(app.course('vendrell','ACPP',12).html,/Forat 12 · Par 3<\/h3><strong>70 m/);
+ assert.match(app.course('vendrell','ACPP',12).html,/posició nova de tee no està verificada/);
+});
+
+test('Blau route preserved only for El Vendrell in synchronized/linked scorecard canonicalizer',()=>{
+ const workerFn=new Function(workerCode.slice(0,workerCode.indexOf('export default'))+';return canonical;')();
+ const base={id:'round-id',course:'vendrell',tee:'BLAU',date:'2026-12-25T10:00:00Z',finished:'2026-12-25T11:00:00Z',players:[{name:'Guest',scores:Array(18).fill(3),putts:Array(18).fill(1)}]};
+ assert.equal(workerFn(base,{id:'user-test',name:'Guest'}).tee,'BLAU');
+ assert.equal(workerFn({...base,course:'gualta'},{id:'user-test',name:'Guest'}).tee,undefined);
+ assert.equal(workerFn({...base,course:'gualta',tee:'EPPA'},{id:'user-test',name:'Guest'}).tee,'EPPA');
+});

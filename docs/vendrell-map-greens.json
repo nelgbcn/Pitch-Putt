@@ -1,0 +1,315 @@
+{
+  "ortho": {
+    "layer": "ortofoto_25cm_color_2025",
+    "extent_epsg3857": [
+      172260.46,
+      5042223.96,
+      173020.46,
+      5042983.96
+    ],
+    "preview_dimensions": [
+      1200,
+      1200
+    ],
+    "original_dimensions": [
+      2200,
+      2200
+    ],
+    "license": "ICGC CC BY 4.0"
+  },
+  "source": "https://pitchandputtvendrell.com/el-camp/",
+  "source_map_rotated_dimensions": [
+    1489,
+    1500
+  ],
+  "source_map_green_control_points": [
+    [
+      1050,
+      460
+    ],
+    [
+      1160,
+      585
+    ],
+    [
+      1300,
+      620
+    ],
+    [
+      1135,
+      725
+    ],
+    [
+      820,
+      960
+    ],
+    [
+      1030,
+      923
+    ],
+    [
+      1200,
+      800
+    ],
+    [
+      940,
+      640
+    ],
+    [
+      870,
+      435
+    ],
+    [
+      870,
+      812
+    ],
+    [
+      700,
+      945
+    ],
+    [
+      770,
+      1155
+    ],
+    [
+      566,
+      941
+    ],
+    [
+      530,
+      729
+    ],
+    [
+      640,
+      860
+    ],
+    [
+      667,
+      626
+    ],
+    [
+      770,
+      815
+    ],
+    [
+      770,
+      475
+    ]
+  ],
+  "affine_matrix": [
+    [
+      0.8639832321260849,
+      -0.14266929070734302
+    ],
+    [
+      0.1691231762573398,
+      0.8290488383507232
+    ],
+    [
+      -469.26360485212484,
+      120.01828616237027
+    ]
+  ],
+  "affine_rms_preview_px": 10.14216788678368,
+  "disclaimer": "Green centers visually matched. Tee candidates from old diagram used only to orient image crops. No current tee positions verified.",
+  "holes": [
+    {
+      "hole": 1,
+      "green_preview_px": [
+        520,
+        356
+      ],
+      "historical_fairway_orientation_only": [
+        377.52,
+        243.28
+      ]
+    },
+    {
+      "hole": 2,
+      "green_preview_px": [
+        630,
+        430
+      ],
+      "historical_fairway_orientation_only": [
+        466.41,
+        372.57
+      ]
+    },
+    {
+      "hole": 3,
+      "green_preview_px": [
+        765,
+        450
+      ],
+      "historical_fairway_orientation_only": [
+        584.61,
+        391.62
+      ]
+    },
+    {
+      "hole": 4,
+      "green_preview_px": [
+        630,
+        548
+      ],
+      "historical_fairway_orientation_only": [
+        769.26,
+        499.96
+      ]
+    },
+    {
+      "hole": 5,
+      "green_preview_px": [
+        393,
+        799
+      ],
+      "historical_fairway_orientation_only": [
+        580.17,
+        623.74
+      ]
+    },
+    {
+      "hole": 6,
+      "green_preview_px": [
+        575,
+        760
+      ],
+      "historical_fairway_orientation_only": [
+        439.14,
+        895.55
+      ]
+    },
+    {
+      "hole": 7,
+      "green_preview_px": [
+        700,
+        618
+      ],
+      "historical_fairway_orientation_only": [
+        637.28,
+        794.27
+      ]
+    },
+    {
+      "hole": 8,
+      "green_preview_px": [
+        455,
+        514
+      ],
+      "historical_fairway_orientation_only": [
+        589.84,
+        583.58
+      ]
+    },
+    {
+      "hole": 9,
+      "green_preview_px": [
+        356,
+        350
+      ],
+      "historical_fairway_orientation_only": [
+        497.04,
+        478.92
+      ]
+    },
+    {
+      "hole": 10,
+      "green_preview_px": [
+        414,
+        674
+      ],
+      "historical_fairway_orientation_only": [
+        357.26,
+        459.16
+      ]
+    },
+    {
+      "hole": 11,
+      "green_preview_px": [
+        297,
+        794
+      ],
+      "historical_fairway_orientation_only": [
+        362.2,
+        715.43
+      ]
+    },
+    {
+      "hole": 12,
+      "green_preview_px": [
+        401,
+        955
+      ],
+      "historical_fairway_orientation_only": [
+        298.38,
+        901.65
+      ]
+    },
+    {
+      "hole": 13,
+      "green_preview_px": [
+        180,
+        834
+      ],
+      "historical_fairway_orientation_only": [
+        267.09,
+        949.67
+      ]
+    },
+    {
+      "hole": 14,
+      "green_preview_px": [
+        111,
+        650
+      ],
+      "historical_fairway_orientation_only": [
+        168.9,
+        774.78
+      ]
+    },
+    {
+      "hole": 15,
+      "green_preview_px": [
+        225,
+        731
+      ],
+      "historical_fairway_orientation_only": [
+        170.23,
+        584.31
+      ]
+    },
+    {
+      "hole": 16,
+      "green_preview_px": [
+        220,
+        550
+      ],
+      "historical_fairway_orientation_only": [
+        266.69,
+        680.64
+      ]
+    },
+    {
+      "hole": 17,
+      "green_preview_px": [
+        335,
+        685
+      ],
+      "historical_fairway_orientation_only": [
+        275.12,
+        485.57
+      ]
+    },
+    {
+      "hole": 18,
+      "green_preview_px": [
+        271,
+        407
+      ],
+      "historical_fairway_orientation_only": [
+        354.1,
+        592.51
+      ]
+    }
+  ]
+}
