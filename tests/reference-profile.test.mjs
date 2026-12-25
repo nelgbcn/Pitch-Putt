@@ -129,3 +129,12 @@ test('Badalona official paired green photos and exact lengths do not count as in
  assert.match(a.html,/Índex no documentat/);
  const b=app.course('badalona','EPPA',7);assert.match(b.html,/Forat 7 · Par 3<\/h3><strong>52 m/);
 });
+
+test('OSM maps show only mapped tee positions and separate Can Mascaró historical card',()=>{
+ const app=frontendFixture().make();
+ for(const id of ['canal-olimpic','valles','can-rafel']){
+  const a=app.course(id,'ACPP',3);assert.equal(a.coverage.maps,9);assert.equal(a.m.holeMaps.length,9);assert.match(a.m.holeMapNote,/ODbL/);assert.match(a.html,/Plànol individual del forat 3/);
+  assert.doesNotMatch(app.course(id,'ACPP',10).html,/Plànol individual del forat 10/);
+ }
+ const a=app.course('can-mascaro','ACPP',1);assert.equal(a.coverage.distances,0);assert.equal(a.coverage.maps,0);assert.equal(a.m.additionalLayouts.length,18);assert.equal(a.m.layoutSeparate,true);assert.match(a.html,/Targeta històrica/);assert.match(a.html,/Distància pendent/);assert.equal(a.m.historicMeters.length,18);
+});
