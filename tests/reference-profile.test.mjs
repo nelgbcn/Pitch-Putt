@@ -166,6 +166,6 @@ test('Mas Tapiolas 18 distinct mapped visuals and published distances, uncertain
  assert.equal(new Set(a.m.holeMaps).size,18);assert.equal(a.m.meters.reduce((s,n)=>s+n,0),1294);
  assert.match(a.m.holeMapNote,/RPUC/); assert.match(a.map,/Traçats 13 i 17 amb menor precisió/);
  for(let i=1;i<=18;i++){ const b=app.course('mas-tapiolas','ACPP',i);assert.match(b.html,new RegExp('Plànol individual del forat '+i+'["]')); assert.ok(readFileSync(new URL('../public'+b.m.holeMaps[i-1],import.meta.url)).length>10000); }
- assert.match(app.course('mas-tapiolas','ACPP',17).html,/75 m/);assert.match(app.course('mas-tapiolas','ACPP',17).html,/discrepància geomètrica de 13 m/);
+ assert.match(app.course('mas-tapiolas','ACPP',17).html,/75 m/);assert.match(app.course('mas-tapiolas','ACPP',17).html,/discrepància geomètrica de 6 m/);
  assert.equal(a.m.eppaMeters,undefined);assert.ok(!a.m.handicap);
 });

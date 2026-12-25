@@ -629,8 +629,8 @@
           818.92
         ],
         "green": [
-          682.26,
-          898.95
+          645.0,
+          907.0
         ]
       },
       "tee_3857_approx": [
@@ -638,12 +638,12 @@
         5133845.27
       ],
       "green_3857_approx": [
-        329750.57,
-        5133825.26
+        329741.25,
+        5133823.25
       ],
-      "distance_geom_approx_m": 61.9,
+      "distance_geom_approx_m": 69.0,
       "scorecard_m": 75,
-      "green_center_method": "transformed from 2015 project (partly tree-obscured)"
+      "green_center_method": "visual center in 2025 ortho"
     },
     {
       "n": 18,
