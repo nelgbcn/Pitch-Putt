@@ -32,7 +32,7 @@ function frontendFixture(){
       shortcut(){home();return main.innerHTML},
       read(){return referenceId},
       pending(){return scopeId?pendingReference(scopeId):null},
-      course(id,route,n){const c=courses.find(x=>x.id===id);analysisRoute=route;guideHole=n-1;return {m:photo(c),coverage:holeCoverage(c),html:auditHolePicker(c)}},
+      course(id,route,n){const c=courses.find(x=>x.id===id);analysisRoute=route;guideHole=n-1;return {m:photo(c),coverage:holeCoverage(c),html:auditHolePicker(c),map:officialMapPanel(c)}},
     };
   `)(doc,win,ls,ls,{},win.location,()=>0,()=>{},()=>0,()=>{},async()=>({ok:false}),()=>{},()=>true,{log(){},error(){}},transport);
   return {make,storage,remote,calls,offline(v){online=!v}};
@@ -137,4 +137,15 @@ test('OSM maps show only mapped tee positions and separate Can Mascaró historic
   assert.doesNotMatch(app.course(id,'ACPP',10).html,/Plànol individual del forat 10/);
  }
  const a=app.course('can-mascaro','ACPP',1);assert.equal(a.coverage.distances,0);assert.equal(a.coverage.maps,0);assert.equal(a.m.additionalLayouts.length,18);assert.equal(a.m.layoutSeparate,true);assert.match(a.html,/Targeta històrica/);assert.match(a.html,/Distància pendent/);assert.equal(a.m.historicMeters.length,18);
+});
+
+
+test('Can Pascual plans are historical reference only and current aerial is not a numbered gameplay map',()=>{
+ const a=frontendFixture().make().course('can-pascual','ACPP',1);
+ assert.equal(a.coverage.maps,0); assert.equal(a.coverage.distances,0);
+ assert.equal(a.m.layoutSeparate,true); assert.equal(a.m.layoutType,'aerial');
+ assert.equal(a.m.additionalLayouts.length,10); assert.match(a.map,/Vista aèria actual · sense numeració/);
+ assert.match(a.map,/Plànols del projecte de 2009 · històrics/); assert.match(a.map,/Document original RPUC/);
+ assert.doesNotMatch(a.html,/Plànol individual del forat 1/);
+ for(const v of a.m.additionalLayouts) assert.ok(readFileSync(new URL('../public'+v.url,import.meta.url)).length>10000);
 });

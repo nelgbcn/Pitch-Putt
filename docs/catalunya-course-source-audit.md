@@ -309,3 +309,10 @@ Recompte revisat: 19 mapes generals (4 nous); 17 camps amb 18/18 visuals de mapa
 - **Franciac:** [inauguració EPPA 2–3/04/2026](https://www.golffranciac.com/classificacions-tornejos-franciac), material de vídeo anterior no prova traçat EPPA actual. No substituir cartes oficials ja integrades.
 - **Costa Daurada:** [el club descriu els 18 forats curts als antics forats 2 i 3](https://golfcostadaurada.com/golf-costa-daurada-estrena-un-nuevo-recorrido-de-pitch-putt-de-18-hoyos/). Pendent numerar el recorregut curt amb font verificable; no reutilitzar mapa de golf llarg.
 - Continuar amb fonts públiques exclusivament; el titular ha declinat qualsevol contacte amb federació o clubs. No inventar dades.
+
+
+### Can Pascual: expedient de planejament i ortofoto actual recuperats
+
+[Document unitari RPUC](https://planejamenturbanisme.territori.gencat.cat/RPUC-portal/rest/consulta/documents?documentId=219339&downloadType=inline&idioma=ca), expedient 2009/035478/G, registre intern 244689. Text refós abril 2009, aprovat el 14/04/2010. PDF escanejat de 87 pàgines: p.84 detall camp sobre topogràfic (11.c); p.85 plànol general numerat 1–9 (12.a); p.86 detalls i perfils 1–6 (12.b); p.87 detalls i perfils 7–9 (12.c). Autora Isabel Miquel i Macià, arquitecta. Nou trajectòries originals, no 18 sortides.
+
+La [ortofoto ICGC 2025](https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms) mostra un camp mantingut i els greens amb disposició semblant, però apareix un green addicional i els centres difereixen del dibuix de projecte. La numeració actual, les sortides i metres no es poden certificar. S’incorpora 1 vista aèria actual sense numeració i 10 visualitzacions dels dibuixos originals (general + nou forats amb perfil), totes etiquetades com a històriques i separades de la guia de partida. Es conserva l’estat d’obertura pública no confirmada. No es compta com a mapa general numerat de recorregut vigent, ni s’assignen fitxes individuals a joc. Recomptes de mapes actuals sense canvi (19 generals de 36; 17 camps amb visuals 18/18 en joc).

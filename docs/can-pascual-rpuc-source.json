@@ -1,0 +1,30 @@
+{
+  "document": "https://planejamenturbanisme.territori.gencat.cat/RPUC-portal/rest/consulta/documents?documentId=219339&downloadType=inline&idioma=ca",
+  "record": "2009/035478/G",
+  "approved": "2010-04-14",
+  "pages": {
+    "topographic_plan": 84,
+    "general": 85,
+    "holes_1_to_6": 86,
+    "holes_7_to_9": 87
+  },
+  "author": "Isabel Miquel i Macià, arquitecta",
+  "ortho": "ICGC 2025 CC BY 4.0",
+  "bbox_epsg3857": [
+    282660.6657637625,
+    5130862.184664761,
+    283540.6657637625,
+    5131742.184664761
+  ],
+  "ortho_render": [
+    2600,
+    2600
+  ],
+  "current_crop_preview1500": [
+    420,
+    650,
+    1080,
+    1170
+  ],
+  "remarks": "Nine planned green locations correspond roughly to 2025 visible greens; residuals/extra green indicate changes. No current tee positions or current numbering confirmed; historical only."
+}
