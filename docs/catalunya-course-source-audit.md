@@ -27,7 +27,7 @@ Els recomptes són de material assignat al codi, no de càrrega al desplegament 
 | Golf Urgell – Bellpuig | Pendent | 18/18 | 0/18 | 0/18 | 0/18 | [Font 1](https://www.pitchputt.es/club/bellpuig). Web oficial del club localitzada; no s'ha verificat plànol general ni diagrames individuals. |
 | BonÀrea Pitch & Putt | Pendent | 18/18 | 0/18 | 0/18 | 0/18 | [Font 1](https://www.pitchputt.es/club/bonarea). Web oficial bonarea-sport.com/ca/public/PitchPutt; fitxa d'activitats, no s'ha localitzat plànol numerat. |
 | Can Mascaró | Pendent | 0/18 | 2/18 | 0/18 | 0/18 | [Font 1](https://www.canmascaro.com/) · [Font 2](https://www.pitchputt.es/clubs/catalunya). Web oficial verificada: 18 forats, llac en joc als forats 11 i 14, foto genèrica; cap plànol numerat verificat. |
-| Can Pascual | Pendent | 0/18 | 0/18 | 0/18 | 0/18 | [Font 1](https://www.pitchputt.es/clubs/catalunya). Acta municipal de 2023 documenta tancament des de la pandèmia i cessió. No s'ha verificat reobertura ni plànol actual. |
+| Can Pascual | Pendent | 0/18 | 0/18 | 0/18 | 0/18 | [Font 1](https://www.pitchputt.es/clubs/catalunya). La revista municipal de juliol de 2025 confirma competició de selecció catalana al camp al maig de 2025; obertura habitual i plànol actual no confirmats. |
 | Can Rafel | Pendent | 18/18 | 0/18 | 0/18 | 0/18 | [Font 1](https://www.pitchputt.es/club/can-rafel). Font de la fitxa; plànol oficial i retalls encara pendents de verificació. |
 | Castelló Empuriabrava | Sí | 18/18 | 18/18 | 0/18 | 18/18 | [Font 1](https://golfcastello.com/ca/mapa-i-forats/) · [Font 2](https://www.pitchputt.es/club/catello-empuriabrava). Mapa numerat de 2026 del club, targeta CAT/EPPA i descripció tècnica dels 18 forats. Enllaços dels diagrames individuals redirigeixen al web principal; s'han extret retalls del plànol oficial, sense inventar diagrames. |
 | Costa Daurada | Pendent | 18/18 | 0/18 | 0/18 | 0/18 | [Font 1](https://www.pitchputt.es/club/costa-daurada). Web club oficial: galeria per forat, actualment només s'han identificat imatges de forat 1; encara no s'ha verificat plànol general ni diagrames numerats. |
@@ -119,7 +119,7 @@ El directori actual enllaça làmines informatives del Calendari 2020; són font
 - platja-daro: +34972819820 · https://www.catalunya.com/es/continguts/camps-golf/pitch-putt-platja-daro-17-15001-42
 - vendrell: +34977668031 · https://www.elvendrellturisme.com/es/recursos-turisticos/pitch-putt-el-vendrell/
 - bonmont: Club tancat el 2022; projecte de reobertura BonGolf. No s’ha verificat la reobertura del pitch & putt. · https://mont-roig.cat/actualitat/noticies/lajuntament-de-mont-roig-del-camp-celebra-el-rellancament-del-projecte-bonmont-reconvertit-ara-en-el-complex-residencial-turistic-i-esportiu-bongolf/
-- can-pascual: El consistori documenta el tancament des de la pandèmia i una cessió el 2023; reobertura no verificada. · https://sessions.arbucies.cat/junta-govern-local/2019-2023/20230419.pdf#page=8
+- can-pascual: El camp va acollir les proves de selecció catalanes el maig de 2025. Obertura habitual al públic i horaris no confirmats. · https://www.arbucies.cat/uploads/files/entradas/ressons-darbucies/juliol-2025-web.pdf#page=11
 
 
 ## Resultat al codi després del tercer lot
@@ -260,7 +260,7 @@ Fornells i bonÀrea: 18 observacions visuals específiques per a cada recorregut
 | Golf Urgell – Bellpuig | Pendent | 0/18 | 0/18 | 18/18 |  Font geomètrica no fiable per a totes 18 posicions. |
 | BonÀrea Pitch & Putt | Ortofoto orientativa | 18/18 | 18/18 | 18/18 | Notes visuals, no oficials. |
 | Can Mascaró | Pendent | 0/18 | 2/18 | 18/18 |  Targeta 18/18 recuperada; mapa no. |
-| Can Pascual | Pendent | 0/18 | 0/18 | 0/18 | El consistori documenta el tancament des de la pandèmia i una cessió el 2023; reobertura no verificada. |
+| Can Pascual | Pendent | 0/18 | 0/18 | 0/18 | El camp va acollir les proves de selecció catalanes el maig de 2025. Obertura habitual al públic i horaris no confirmats. |
 | Can Rafel | Pendent | 0/18 | 0/18 | 18/18 |  |
 | Castelló Empuriabrava | Plànol font | 18/18 | 18/18 | 18/18 |  |
 | Costa Daurada | Pendent | 0/18 | 0/18 | 18/18 |  |
@@ -300,3 +300,12 @@ Dades obertes de l’API Map d’OpenStreetMap amb vies `golf=hole`, `ref`, `par
 Altres consultes OSM directes: Badalona, Teià, Franciac, Mas Tapiolas, Cambrils, Oller, Can Cuyàs, Vendrell, Bellpuig, Mas Nou, Platja d’Aro i Roc3 sense vias `golf=hole` P&P numerades; Lloret 4 greens sense ref; Mas Pagès 20 greens sense ref; Costa Daurada només una via par 5 de golf llarg. No es generen mapes numerats d’aquests camps. YEIEL llibres amb llicència expressament personal i prohibició d’extracció/reutilització; no utilitzats. Esquema Can Cuyàs 468×239 Buengolpe només 9 teees de golf, no es presenta com a 18 P&P.
 
 Recompte revisat: 19 mapes generals (4 nous); 17 camps amb 18/18 visuals de mapa integrats en joc; Can Mascaró té 18 plànols separats, no complets en joc, i 3 camps amb 9 mapes de posicions. 17 mapes generals pendents, 19 amb menys de 18 mapes de joc. 32 camps amb 18 distàncies de targeta assignades (Badalona afegit i Can Mascaró reclassificat històric).
+
+
+## Revisió del 25 de desembre de 2026: Can Pascual i noves fonts públiques
+
+- **Can Pascual:** la [revista municipal de juliol de 2025, pàg. 11](https://www.arbucies.cat/uploads/files/entradas/ressons-darbucies/juliol-2025-web.pdf#page=11) acredita les proves de selecció catalanes al camp el maig de 2025; no pas obertura ordinària. L'[acta de cessió de 2023, pàg. 7–8](https://sessions.arbucies.cat/junta-govern-local/2019-2023/20230419.pdf#page=7) identifica el pla especial urbanístic 2009/035478/G al RPUC. Plànol vigent numerat no recuperat. No comptar més mapes per aquesta correcció.
+- **Platja d'Aro:** [Golf Player](https://www.golfplayer.es/tarjeta/infocampo.asp?campo=310) dóna 1.337 m, [FlyAway](https://flyawaygolf.com/fr/golfs/pitch-putt-platja-daro) dóna 1.327 m; discrepàncies als forats 5 (42/40 m) i 14 (76/88 m). No fusionar distàncies ni considerar la carta completa actual fins contrastar la font. EPPA independent de 1.153 m. [Turisme Catalunya](https://www.catalunya.com/es/continguts/camps-golf/pitch-putt-platja-daro-17-15001-42) descriu llac als 3 i 5 i 9 i 18 llargs; pendent mapa numerat.
+- **Franciac:** [inauguració EPPA 2–3/04/2026](https://www.golffranciac.com/classificacions-tornejos-franciac), material de vídeo anterior no prova traçat EPPA actual. No substituir cartes oficials ja integrades.
+- **Costa Daurada:** [el club descriu els 18 forats curts als antics forats 2 i 3](https://golfcostadaurada.com/golf-costa-daurada-estrena-un-nuevo-recorrido-de-pitch-putt-de-18-hoyos/). Pendent numerar el recorregut curt amb font verificable; no reutilitzar mapa de golf llarg.
+- Continuar amb fonts públiques exclusivament; el titular ha declinat qualsevol contacte amb federació o clubs. No inventar dades.
