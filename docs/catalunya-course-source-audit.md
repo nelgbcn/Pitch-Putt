@@ -263,7 +263,7 @@ Fornells i bonÀrea: 18 observacions visuals específiques per a cada recorregut
 | Can Pascual | Pendent | 0/18 | 0/18 | 0/18 | El camp va acollir les proves de selecció catalanes el maig de 2025. Obertura habitual al públic i horaris no confirmats. |
 | Can Rafel | Pendent | 0/18 | 0/18 | 18/18 |  |
 | Castelló Empuriabrava | Plànol font | 18/18 | 18/18 | 18/18 |  |
-| Costa Daurada | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Costa Daurada | Pendent | 0/18 | 0/18 | 18/18 | 18/18 forats amb dues fotos oficials, no plànols |
 | Pitch & Putt Fornells | Ortofoto orientativa | 18/18 | 18/18 | 18/18 | Notes visuals, no oficials. |
 | Pitch & Putt Franciac | Pendent | 0/18 | 0/18 | 18/18 |  |
 | Pitch & Putt Lleida | Ortofoto orientativa | 18/18 | 18/18 | 18/18 |  |
@@ -340,3 +340,10 @@ El 25/12 s'ha pogut obrir la [pàgina oficial actual del club](https://pitchandp
 S'ha comparat l'esquema numerat del club amb l'[ortofoto territorial ICGC 2025](https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms), CC BY 4.0 (25 cm, EPSG:3857). Correspondència dels centres dels 18 greens visualment verificable amb els dos llacs, camps de pràctiques, bunkers i límits. Ajust afí RMS 10,14 píxels de la previsualització 1200 px, uns 4,8 m (només ancoratges, no precisió de tee). La geometria de sortides és massa incerta: diferències notables dels extrems esquemàtics de 7/12/13 i canvis de 9/12. En lloc d'inventar trajectòries, publiquem **un mapa general de 18 greens numerats i 18 vistes individuals orientatives de zona, no mapes de sortida–green certificats**. Només s'assenyala el green; els extrems esquemàtics serveixen exclusivament per orientar retalls. Coordenades i procedència a `docs/vendrell-map-greens.json`. Cap còpia de la targeta protegida ni vídeo en servidor propi. Els vídeos externs de cada forat es vinculen a la font oficial i mostren reproductor silenciat per defecte amb advertiment de possibles imatges anteriors als canvis.
 
 Administrativament s'afegeix el **recorregut Blau** al selector de guia i targeta de partida d'El Vendrell, sense modificar altres recorreguts. Ara 21/36 mapes generals numerats; els 18/36 camps amb mapes de joc assignats es mantenen, i El Vendrell figura a part amb 18 vistes de zona i zero trajectòries de tee verificades. No es contacta federació ni clubs.
+
+
+### 26/12/2026 — Cambrils i Costa Daurada
+
+**Cambrils:** la [pàgina oficial de GolfStar](https://golfstarcambrils.se/ca/jugar/) especifica que no comercialitza voltes de 9 forats: 9 greens físics, 18 sortides. La [targeta oficial de 2024](https://golfstarcambrils.se/wp-content/uploads/2024/04/gs-cambrils-scorecard_Sida_3-2.png) identifica grogues 1–9, 595 m; vermelles 10–18, 680 m; recorregut 1.275 m. Els 18 metres i HCP coincideixen amb les dades anteriors. El forat 4 fa 41 m, no 55 m com afirma la prosa general del web; el forat 10, 111 m. Les targetes noves comencen amb 18 forats per defecte, separant el nombre de greens físics de la longitud de joc; 9 només identificat com a registre parcial. No es modifica l'historial ni els esborranys en curs. Cap plànol nou.
+
+**Costa Daurada:** la [pàgina P&P específica, Hoyo a hoyo](https://golfcostadaurada.com/pitch-putt/) conté dues fotografies vinculades a cadascun dels 18 controls numerats, no diagrames. Inspecció dels controls 1–18 al navegador i descàrrega només per auditoria: 36/36 HTTP 200, fitxers d'imatge vàlids, 36 SHA-256 diferents i tres fulls de contacte inspeccionats amb fotografies de green/carrer. Les dues fotos es mostren a la fitxa i durant el joc mitjançant els URL originals del club, amb crèdit i enllaç; no es republica cap fitxer de la galeria. No s'infereixen sortides, plànols ni metres. Recompte de mapes sense canvis: 21/36 generals numerats, 18/36 recorreguts complets assignats; augmenten les fotos oficials de Costa Daurada a 18/18 forats, 36 imatges.

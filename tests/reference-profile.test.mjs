@@ -32,6 +32,13 @@ function frontendFixture(){
       shortcut(){home();return main.innerHTML},
       read(){return referenceId},
       pending(){return scopeId?pendingReference(scopeId):null},
+      setupRound(id,n){startCourseRound(id,n);renderRoundSetup();return {setup,html:main.innerHTML,round,history}},
+      chooseRoundLength(n){changeRoundLength(n);renderRoundSetup();return {setup,html:main.innerHTML}},
+      playPanel(id){return coursePlayPanel(courses.find(c=>c.id===id))},
+      holePlay(id,n){return roundHoleGuide(courses.find(c=>c.id===id),n-1)},
+      begin(){beginRound();return round},
+      keepRound(r,h){round=r;history=h},
+      courseInfo(id){return {c:courses.find(c=>c.id===id),m:photo(courses.find(c=>c.id===id))}},
       course(id,route,n){const c=courses.find(x=>x.id===id);analysisRoute=route;guideHole=n-1;return {m:photo(c),coverage:holeCoverage(c),html:auditHolePicker(c),map:officialMapPanel(c)}},
     };
   `)(doc,win,ls,ls,{},win.location,()=>0,()=>{},()=>0,()=>{},async()=>({ok:false}),()=>{},()=>true,{log(){},error(){}},transport);
@@ -201,4 +208,34 @@ test('Blau route preserved only for El Vendrell in synchronized/linked scorecard
  assert.equal(workerFn(base,{id:'user-test',name:'Guest'}).tee,'BLAU');
  assert.equal(workerFn({...base,course:'gualta'},{id:'user-test',name:'Guest'}).tee,undefined);
  assert.equal(workerFn({...base,course:'gualta',tee:'EPPA'},{id:'user-test',name:'Guest'}).tee,'EPPA');
+});
+
+test('Cambrils 18-hole booking default is independent from nine physical greens',()=>{
+  const f=frontendFixture(),app=f.make();
+  const {c,m}=app.courseInfo('cambrils');assert.equal(c.holes,9);
+  assert.equal(m.meters.length,18);assert.equal(m.meters.reduce((a,b)=>a+b),1275);
+  assert.equal(m.meters.slice(0,9).reduce((a,b)=>a+b),595);assert.equal(m.meters[3],41);assert.equal(m.range,'41–111 m');
+  assert.match(app.playPanel('cambrils'),/9 greens · 18 sortides/);
+  const oldDraft={id:'old-draft',course:'cambrils',scores:Array(9).fill(null)},oldHistory=[{id:'old-round',scores:[3,3,3,3,3,3,3,3,3]}];
+  app.keepRound(oldDraft,oldHistory);
+  const opened=app.setupRound('cambrils');
+  assert.equal(opened.setup.n,18);assert.equal(opened.round,oldDraft);assert.equal(opened.history,oldHistory);
+  assert.match(opened.html,/9 forats · registre parcial/);assert.match(opened.html,/no una volta que ofereixi el club/);
+  assert.equal(app.chooseRoundLength(9).setup.n,9);
+  assert.equal(app.setupRound('cambrils').setup.n,18);
+  assert.equal(app.setupRound('cambrils',9).setup.n,9);
+  assert.equal(app.setupRound('canal-olimpic').setup.n,9);
+  assert.equal(app.setupRound('gualta').setup.n,18);
+});
+
+test('Costa Daurada two authentic photos on all eighteen holes without inflating map coverage',()=>{
+  const app=frontendFixture().make();const urls=[];
+  for(let n=1;n<=18;n++){
+    const {m,coverage,html}=app.course('costa-daurada','ACPP',n);
+    assert.equal(coverage.photos,18);assert.equal(coverage.maps,0);assert.equal(coverage.crops,0);
+    const p=m.holePhotos[n],q=m.holePhotoAlternates[n];urls.push(p,q);
+    assert.ok(html.includes(p)&&html.includes(q));assert.match(html,/Dues fotografies del club · no són un plànol/);
+    const play=app.holePlay('costa-daurada',n);assert.ok(play.includes(p)&&play.includes(q));assert.match(play,/Font: Golf Costa Daurada/);
+  }
+  assert.equal(new Set(urls).size,36);
 });
