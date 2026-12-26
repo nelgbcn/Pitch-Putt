@@ -259,3 +259,23 @@ test('Lloret: safe official source, 18 diagram crops and 14 separate verified gr
  }
  assert.equal(new Set(labels).size,14);
 });
+
+
+test('Mas Nou: nine physical holes, two legitimate rounds, official card and eight shared photographs',()=>{
+ const app=frontendFixture().make();const {c,m}=app.courseInfo('mas-nou');
+ assert.equal(c.holes,9);assert.equal(m.meters.slice(0,9).reduce((a,b)=>a+b),825);assert.equal(m.meters.slice(9).reduce((a,b)=>a+b),763);
+ assert.deepEqual(m.meters.slice(0,9).flatMap((a,i)=>a===m.meters[i+9]?[]:[i+1]),[5,7,8]);
+ assert.equal(app.setupRound('mas-nou').setup.n,9);assert.equal(app.chooseRoundLength(18).setup.n,18);assert.equal(app.setupRound('mas-nou',18).setup.n,18);
+ assert.doesNotMatch(app.setupRound('mas-nou').html,/registre parcial/);assert.equal(app.setupRound('cambrils').setup.n,18);
+ const draft={id:'prior',course:'mas-nou',scores:Array(18).fill(null)},history=[{id:'historic',course:'mas-nou',scores:Array(18).fill(3)}];
+ app.keepRound(draft,history);const opened=app.setupRound('mas-nou');assert.equal(opened.round,draft);assert.equal(opened.history,history);
+ for(let n=1;n<=18;n++){
+  const {coverage,html, map}=app.course('mas-nou','ACPP',n);
+  assert.equal(coverage.distances,18);assert.equal(coverage.notes,18);assert.equal(coverage.crops,18);assert.equal(coverage.maps,0);assert.equal(coverage.photos,16);
+  assert.match(map,/9 forats físics/);assert.match(html,/Scorecard-Pitch-and-Putt\.pdf/);assert.match(html,/posició de les sortides alternatives no verificada/);
+  const play=app.holePlay('mas-nou',n);assert.match(play,/posició de les sortides alternatives no verificada/);
+  assert.equal(!!m.holePhotos[n],![7,16].includes(n));
+  if(m.holePhotos[n]){assert.match(html,/Foto oficial del forat físic compartit/);assert.match(play,/Foto oficial del forat físic compartit/);}
+ }
+ assert.equal(new Set(Object.values(m.holePhotos)).size,8);
+});

@@ -267,7 +267,7 @@ Fornells i bonÀrea: 18 observacions visuals específiques per a cada recorregut
 | Pitch & Putt Fornells | Ortofoto orientativa | 18/18 | 18/18 | 18/18 | Notes visuals, no oficials. |
 | Pitch & Putt Franciac | Pendent | 0/18 | 0/18 | 18/18 |  |
 | Pitch & Putt Lleida | Ortofoto orientativa | 18/18 | 18/18 | 18/18 |  |
-| Mas Nou Pitch & Putt | Pendent | 0/18 | 0/18 | 18/18 |  |
+| Mas Nou Pitch & Putt | Plànol oficial 9 numerats · dues voltes | 0/18 | 16/18 (8 fotos compartides) | 18/18 | 9 retalls compartits; sortides alternatives no verificades |
 | Mas Tapiolas | Pendent | 0/18 | 0/18 | 18/18 |  |
 | Mas Torrellas | Plànol font | 18/18 | 18/18 | 18/18 |  Nou greens compartits. |
 | Pitch & Putt Peralada | Plànol font | 18/18 | 18/18 | 18/18 |  |
@@ -356,3 +356,12 @@ El domini antic pitchandputtlloret.com ha canviat de contingut, amb pàgina anti
 La [pàgina oficial El Camp](https://www.golflloret.com/golf-lloret/el-camp/) mostra [plànol del recorregut numerat 1–18, 1650×1275](https://www.golflloret.com/golf-lloret/wp-content/uploads/2016/02/Mapa-Recorregut_V4.jpg) i [targeta individual 1920×910](https://www.golflloret.com/golf-lloret/wp-content/uploads/2016/02/Targeta_joc_Individual.jpg), tots HTTP200. Fitxers publicats al directori 2016/02 i encara mostrats al web actual; la targeta CAT 1.439 m, EPPA 1.200 m i els 18 HCP coincideixen amb les dades actuals del catàleg. El mapa s'enllaça i es mostra directament des de la font oficial; 18 retalls CSS de les zones numerades (inspeccionats), ampliables al fitxer original, no són diagrames independents ni coordenades GPS. No es republica el plànol ni la targeta.
 
 Contrast amb ortofotos ICGC 2016, 2024 i 2025: coincideixen el club, els cursos d'aigua/antics llacs, i 14 greens distingibles, però l'esquema té distorsió no afí i la densa vegetació oculta 4, 5, 7 i 8. No es certifiquen sortides ni trajectòries actuals; no s'interpreten geometries de 2011 com a vigents. S'incorporen 1 vista general ICGC 2025 sense numeració i 14 vistes individuals de zona del green, amb atribució CC BY 4.0. Coordenades factualment contrastades a `docs/lloret-source-geometry.json`, sense marcador de tee. Total: 22/36 plànols generals numerats, 18/36 visuals de joc complets sense increment per retalls o zones d'incertesa. Cap contacte amb clubs.
+
+
+### 26/12/2026 — Mas Nou Executive (Castell d’Aro), plànol i targeta actuals
+
+La [guia oficial del recorregut](https://golfdaro.com/ca/executive-course/el-recorregut/) publica un [plànol numerat 1–9, PNG 600×494](https://golfdaro.com/wp-content/uploads/2026/02/mapa-pitch-and-putt.png) i una [targeta març 2026](https://golfdaro.com/wp-content/uploads/2026/03/Scorecard-Pitch-and-Putt.pdf). Inspecció visual de tots dos fitxers: nou forats físics, volta de 9 o dues voltes (18), anada 825 m, tornada 763 m, total 1.588 m, Par 27/54. Les distàncies i HCP coincideixen amb les 18 dades que ja tenia el catàleg. Només els forats físics 5 (83/74), 7 (101/89) i 8 (108/67) tenen tee alternatiu. El plànol no en representa la geometria ni és georeferenciat. No confondre amb Les Suredes/Pitch & Putt Platja d’Aro o el Championship Course del mateix club.
+
+Incorporats el plànol oficial (directament de la font, ampliable, no reallotjat), els nou retalls de zones numerades compartits explícitament també a la segona volta (mostrats a mida nativa per evitar el pixelat artificial), la targeta PDF original, 18 descripcions amb les reserves pertinents, i 8 fotografies de forats físics (totes 600×600 inspeccionades; 1–6, 8, 9; 16 posicions de joc amb foto compartida). S’omet el placeholder que publica el club al 7 (també 16). El web repeteix el text del 7 als 8 i 9: no s’utilitza aquesta duplicació, només el que permet observar el plànol/foto i la targeta. Sense identificació de cada sortida, els retalls no sumen als plànols individuals complets. La reserva de 9 és real, a diferència de Cambrils (18); els registres anteriors no es modifiquen. El telèfon i l’adreça es confirmen al peu de la targeta i pàgina oficial.
+
+Total després del lot: 23/36 plànols generals numerats; 18/36 visuals de joc complets. Mas Nou compta com un nou general, no com un nou conjunt de plànols individuals. Cap contacte amb clubs.
