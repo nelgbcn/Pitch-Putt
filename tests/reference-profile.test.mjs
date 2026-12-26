@@ -35,6 +35,7 @@ function frontendFixture(){
       setupRound(id,n){startCourseRound(id,n);renderRoundSetup();return {setup,html:main.innerHTML,round,history}},
       chooseRoundLength(n){changeRoundLength(n);renderRoundSetup();return {setup,html:main.innerHTML}},
       playPanel(id){return coursePlayPanel(courses.find(c=>c.id===id))},
+      contact(id){return courseMoreInfo(courses.find(c=>c.id===id))+contactStrip(courses.find(c=>c.id===id))},
       holePlay(id,n){return roundHoleGuide(courses.find(c=>c.id===id),n-1)},
       begin(){beginRound();return round},
       keepRound(r,h){round=r;history=h},
@@ -238,4 +239,23 @@ test('Costa Daurada two authentic photos on all eighteen holes without inflating
     const play=app.holePlay('costa-daurada',n);assert.ok(play.includes(p)&&play.includes(q));assert.match(play,/Font: Golf Costa Daurada/);
   }
   assert.equal(new Set(urls).size,36);
+});
+
+test('Lloret: safe official source, 18 diagram crops and 14 separate verified green areas',()=>{
+ const app=frontendFixture().make();const {m}=app.courseInfo('lloret');
+ assert.equal(m.phone,'+34609132133');assert.equal(m.contactSource,'https://www.golflloret.com/golf-lloret/contacte/');
+ assert.match(app.contact('lloret'),/tel:\+34609132133/);assert.match(app.contact('lloret'),/golflloret\.com\/golf-lloret\/contacte/);
+ assert.ok(!html.includes('pitchandputtlloret.com'));
+ assert.equal(m.meters.reduce((a,b)=>a+b),1439);assert.equal(m.eppaMeters.reduce((a,b)=>a+b),1200);
+ const absent=[4,5,7,8];const labels=[];
+ for(let n=1;n<=18;n++){
+  const {coverage,html:guide,map}=app.course('lloret','ACPP',n);
+  assert.equal(coverage.crops,18);assert.equal(coverage.zones,14);assert.equal(coverage.maps,0);
+  assert.match(guide,/esquema oficial de 2016, no georeferenciat/);
+  assert.ok(guide.includes(m.layout));assert.ok(app.holePlay('lloret',n).includes(m.layout));
+  assert.ok(!map.includes("openLayoutPhoto('null')"));assert.match(map,/Font: ortofoto ICGC CC BY 4.0/);
+  if(absent.includes(n)){assert.equal(m.holeZones[n-1],null);assert.ok(!guide.includes('Vista orientativa de la zona del forat '+n+'"'))}
+  else {assert.ok(guide.includes(m.holeZones[n-1]));assert.ok(app.holePlay('lloret',n).includes(m.holeZones[n-1]));labels.push(m.holeZones[n-1]);}
+ }
+ assert.equal(new Set(labels).size,14);
 });
