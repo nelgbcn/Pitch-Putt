@@ -284,19 +284,19 @@ test('Mas Nou: nine physical holes, two legitimate rounds, official card and eig
 });
 
 
-test('Roc 3 official 18-hole general map preserves all eighteen diagrams and the current data',()=>{
+test('Roc 3 newly realistic partial zones preserve original 18 club diagrams and current data',()=>{
  const app=frontendFixture().make();const {m,c}=app.courseInfo('roc3');
- assert.equal(c.holes,18);assert.equal(m.layout,'https://www.roc3.es/img/holesplanG.jpg');assert.equal(m.layoutSource,'https://www.roc3.es/#recorregut');
+ assert.equal(c.holes,18);assert.equal(m.layout,'/maps/roc3-2025-general.svg');assert.equal(m.numberingSource,'https://www.roc3.es/#recorregut');
+ assert.ok(m.additionalLayouts.some(x=>x.url==='https://www.roc3.es/img/holesplanG.jpg'));
  assert.equal(m.meters.reduce((a,b)=>a+b),1491);assert.equal(m.eppaMeters.reduce((a,b)=>a+b),1154);
  assert.equal(m.meters[0],101);assert.equal(m.handicap[0],8);assert.equal(m.eppaMeters[0],62);
- assert.equal(app.setupRound('roc3').setup.n,18);
+ assert.equal(app.setupRound('roc3').setup.n,18);assert.equal(m.archivedHoleMaps.length,18);
  for(let n=1;n<=18;n++){
-  const {coverage,html, map,evidence,credits}=app.course('roc3','ACPP',n);
-  assert.equal(coverage.maps,18);assert.equal(coverage.distances,18);assert.equal(coverage.crops,0);
-  assert.match(evidence,/Esquema numerat oficial del club/);assert.match(evidence,/data del dibuix no consta/);
-  assert.ok(map.includes(m.layout));assert.ok(credits.includes(m.layoutSource));assert.match(evidence,/targeta general també publicada al web mostra altres mesures/);
-  assert.ok(html.includes('https://www.roc3.es/data1/images/hoyo'+n+'.jpg'));
-  assert.ok(app.holePlay('roc3',n).includes('https://www.roc3.es/data1/images/hoyo'+n+'.jpg'));
+ const a=app.course('roc3','ACPP',n);assert.equal(a.coverage.maps,0);assert.equal(a.coverage.zones,9);assert.equal(a.coverage.distances,18);
+ const original='https://www.roc3.es/data1/images/hoyo'+n+'.jpg';
+ assert.equal(m.archivedHoleMaps[n-1],original);assert.ok(a.credits.includes(original));
+ assert.ok(!a.html.includes(original));assert.ok(!app.holePlay('roc3',n).includes(original));
+ if(m.holeZones[n-1])assert.ok(a.html.includes(m.holeZones[n-1].replace('/maps/','/map-view/')));
  }
 });
 
@@ -332,4 +332,29 @@ test('aerial-only course overviews are not advertised as individual maps',()=>{
  const app=frontendFixture().make();for(const id of ['bellpuig','cambrils','franciac','oller-del-mas','platja-daro','teia']){
  const a=app.course(id,'ACPP',1);assert.equal(a.m.layoutType,'aerial');assert.equal(a.m.layoutSeparate,true);assert.match(a.map,/Vista aèria actual · sense numeració/);assert.ok(a.map.includes(a.m.layout.replace('/maps/','/map-view/')));assert.ok(!a.html.includes(a.m.layout));assert.ok(!app.holePlay(id,1).includes(a.m.layout));
  }
+});
+test('Castelló and Tennis Mora show clean realistic zones; Vallès and Can Rafel preserve existing routes and show alternate zones',()=>{
+ const app=frontendFixture().make();
+ for(const [id,maps,zones] of [['castello',0,18],['tennis-mora',0,18],['valles',9,9],['can-rafel',9,9]]){
+  const a=app.course(id,'ACPP',1);assert.equal(a.coverage.maps,maps,id);assert.equal(a.coverage.zones,zones,id);assert.equal(a.coverage.crops,0,id);assert.equal(a.coverage.distances,18,id);
+  for(let n=1;n<=18;n++){
+   const b=app.course(id,'ACPP',n);const raw=b.m.holeMaps[n-1]||b.m.holeZones[n-1];assert.ok(raw,id+':'+n);const url=raw.replace('/maps/','/map-view/');
+   assert.ok(b.html.includes(url),id+':'+n);assert.ok(app.holePlay(id,n).includes(url),id+':'+n);assert.ok(!b.html.includes('specific-crop-frame'));
+  }
+ }
+ const bad=app.course('badalona','ACPP',1);assert.equal(bad.m.layoutType,'aerial');assert.equal(bad.coverage.photos,18);assert.equal(bad.coverage.maps,0);
+});
+
+test('Peralada, Portal del Roc, Vallromanes and Roc3 use realistic routes/zones while retaining original club diagrams',()=>{
+ const app=frontendFixture().make();
+ for(const [id,maps,zones] of [['peralada',0,18],['portal-del-roc',2,15],['vallromanes',0,15],['roc3',0,9]]){
+ const a=app.course(id,'ACPP',1);assert.equal(a.coverage.maps,maps,id);assert.equal(a.coverage.zones,zones,id);assert.equal(a.coverage.crops,0,id);assert.equal(a.coverage.distances,18,id);
+ assert.equal(a.m.archivedHoleMaps.filter(Boolean).length,18);assert.match(a.credits,/Plànols del club:/);
+ for(let n=1;n<=18;n++){
+ const b=app.course(id,'ACPP',n);const raw=b.m.holeMaps[n-1]||b.m.holeZones[n-1];
+ if(raw){const url=raw.replace('/maps/','/map-view/');assert.ok(b.html.includes(url),id+':'+n);assert.ok(app.holePlay(id,n).includes(url),id+':'+n);assert.ok(readFileSync(new URL('../public'+raw,import.meta.url)).length>10000);}
+ else assert.match(b.html,/Plànol del forat no disponible/);
+ }
+ }
+ const costa=app.course('costa-daurada','ACPP',1);assert.equal(costa.m.layoutType,'aerial');assert.equal(costa.coverage.photos,18);assert.equal(costa.coverage.maps,0);
 });
