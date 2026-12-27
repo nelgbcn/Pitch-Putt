@@ -274,7 +274,7 @@ Fornells i bonÀrea: 18 observacions visuals específiques per a cada recorregut
 | Portal del Roc | Plànol font | 18/18 | 18/18 | 18/18 |  |
 | Pitch & Putt Platja d’Aro | Pendent | 0/18 | 0/18 | 0/18 |  |
 | Pitch & Putt El Vendrell | Pendent | 0/18 | 1/18 | 18/18 |  |
-| Roc 3 Pitch & Putt | Pendent | 18/18 | 18/18 | 18/18 |  |
+| Roc 3 Pitch & Putt | Plànol original numerat del club | 18/18 | 18/18 | 18/18 | Esquema general actualment publicat, data desconeguda; targeta general i diagrames discrepen. |
 
 **Verificació 24/12:** prova real Chromium a 430 × 932 des de la pàgina d'entrada en una còpia del commit `e1b9abca93564415997566d3508507b082ba9d4c`: es carreguen els 54 SVG nous de Fornells, Lleida i bonÀrea, es mostren 18 posicions, s'obre el mapa general i s'amplia fins 200% amb desplaçament; Lleida 1 mostra 85 m / HCP15; Fornells/bonÀrea indiquen lectura visual; Vallromanes carrega les dues ampliacions vectorials i el JPG original. Zero errors JavaScript. Prova separada anterior del commit Sant Cebrià/Peralada: 18 SVG Sant Cebrià, zoom i JPG Peralada correctes. L'API d'autenticació s'ha bloquejat en aquesta prova local per no tocar producció. **Cap desplegament en producció verificat**; cal autorització del compte Cloudflare i `wrangler deploy`, seguit de comprovació web i PWA real. No s'ha contactat cap club.
 
@@ -365,3 +365,14 @@ La [guia oficial del recorregut](https://golfdaro.com/ca/executive-course/el-rec
 Incorporats el plànol oficial (directament de la font, ampliable, no reallotjat), els nou retalls de zones numerades compartits explícitament també a la segona volta (mostrats a mida nativa per evitar el pixelat artificial), la targeta PDF original, 18 descripcions amb les reserves pertinents, i 8 fotografies de forats físics (totes 600×600 inspeccionades; 1–6, 8, 9; 16 posicions de joc amb foto compartida). S’omet el placeholder que publica el club al 7 (també 16). El web repeteix el text del 7 als 8 i 9: no s’utilitza aquesta duplicació, només el que permet observar el plànol/foto i la targeta. Sense identificació de cada sortida, els retalls no sumen als plànols individuals complets. La reserva de 9 és real, a diferència de Cambrils (18); els registres anteriors no es modifiquen. El telèfon i l’adreça es confirmen al peu de la targeta i pàgina oficial.
 
 Total després del lot: 23/36 plànols generals numerats; 18/36 visuals de joc complets. Mas Nou compta com un nou general, no com un nou conjunt de plànols individuals. Cap contacte amb clubs.
+
+
+### 27/12/2026 — Roc 3: plànol general del recorregut numerat
+
+La [secció de recorregut del club](https://www.roc3.es/#recorregut) conté al mateix bloc els 18 diagrames individuals i els enllaços a les imatges generals. El [plànol general original](https://www.roc3.es/img/holesplanG.jpg), JPEG 925×637, retorna HTTP 200; inspecció visual dels 18 números, greens, traços i llacs. És un esquema del club actualment publicat, de data desconeguda, sense georeferenciació ni garanties de posició exacta de les sortides actuals. Es mostra l’original extern amb font i ampliació; no es republica ni es generen línies o coordenades. Els 18 diagrames individuals ja verificats no es modifiquen.
+
+La [targeta general](https://www.roc3.es/img/TargetaG.jpg), JPEG 600×214, HTTP 200, mostra 1.552 m ACPP / 1.181 m EPPA. Però els diagrames individuals del mateix web donen 1.491 m / 1.154 m: per exemple, al forat 1 el diagrama indica 101 m, EPPA 62 m, HCP8, mentre que la targeta indica 103 m, EPPA 60 m, HCP2. La targeta no porta una data que permeti ordenar les dues fonts. Es preserven les dades de joc del catàleg i s’indica la discrepància, inclosa la procedència dels índexs EPPA de la targeta general. No s’incorpora la targeta discrepant com a targeta principal.
+
+Mas Pagès: revisada de nou la pàgina oficial i la targeta P&P (2598×1299, 539+777=1316 m), que confirma les distàncies/índexs ja assignats; no conté plànol general. Els documents municipals PMU d’usos (www.ddgi.cat/municipis/Vilademuls/PLA%20DE%20MILLORA%20URBANA.pdf, làmines 112–115) contenen ortofotos i delimitació de sectors, però no números dels forats; no s’infereix numeració del golf llarg ni de XutaGolf. Sense increment a Mas Pagès.
+
+Total després del lot Roc 3: 24/36 plànols generals numerats; 18/36 visuals de joc complets, sense canvis de distàncies ni de partides. Cap contacte amb clubs.

@@ -279,3 +279,20 @@ test('Mas Nou: nine physical holes, two legitimate rounds, official card and eig
  }
  assert.equal(new Set(Object.values(m.holePhotos)).size,8);
 });
+
+
+test('Roc 3 official 18-hole general map preserves all eighteen diagrams and the current data',()=>{
+ const app=frontendFixture().make();const {m,c}=app.courseInfo('roc3');
+ assert.equal(c.holes,18);assert.equal(m.layout,'https://www.roc3.es/img/holesplanG.jpg');assert.equal(m.layoutSource,'https://www.roc3.es/#recorregut');
+ assert.equal(m.meters.reduce((a,b)=>a+b),1491);assert.equal(m.eppaMeters.reduce((a,b)=>a+b),1154);
+ assert.equal(m.meters[0],101);assert.equal(m.handicap[0],8);assert.equal(m.eppaMeters[0],62);
+ assert.equal(app.setupRound('roc3').setup.n,18);
+ for(let n=1;n<=18;n++){
+  const {coverage,html, map}=app.course('roc3','ACPP',n);
+  assert.equal(coverage.maps,18);assert.equal(coverage.distances,18);assert.equal(coverage.crops,0);
+  assert.match(map,/Esquema numerat oficial del club/);assert.match(map,/data del dibuix no consta/);
+  assert.ok(map.includes(m.layout));assert.ok(map.includes(m.layoutSource));assert.match(html,/targeta general també publicada al web mostra altres mesures/);
+  assert.ok(html.includes('https://www.roc3.es/data1/images/hoyo'+n+'.jpg'));
+  assert.ok(app.holePlay('roc3',n).includes('https://www.roc3.es/data1/images/hoyo'+n+'.jpg'));
+ }
+});
