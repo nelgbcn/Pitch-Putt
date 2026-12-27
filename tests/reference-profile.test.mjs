@@ -37,6 +37,7 @@ function frontendFixture(){
       playPanel(id){return coursePlayPanel(courses.find(c=>c.id===id))},
       contact(id){return courseMoreInfo(courses.find(c=>c.id===id))+contactStrip(courses.find(c=>c.id===id))},
       holePlay(id,n){return roundHoleGuide(courses.find(c=>c.id===id),n-1)},
+      holePlayRoute(id,n,route){const previous=round;try{round={tee:route};return roundHoleGuide(courses.find(c=>c.id===id),n-1)}finally{round=previous}},
       begin(){beginRound();return round},
       keepRound(r,h){round=r;history=h},
       allIds(){return courses.map(c=>c.id)},
@@ -390,4 +391,66 @@ test('Mas Pagès 15 identifiable greens on shared red P&P course; three obscured
 test('Can Cuyàs visible green observations cover 18 shared positions without claiming an alternate tee',()=>{
  const app=frontendFixture().make();const m=app.courseInfo('can-cuyas').m;assert.equal(m.holeNotes.length,18);
  for(let n=1;n<=9;n++){assert.equal(m.holeNotes[n-1],m.holeNotes[n+8]);assert.ok(app.course('can-cuyas','ACPP',n).html.includes(m.holeNotes[n-1]));assert.ok(app.holePlay('can-cuyas',n+9).includes(m.holeNotes[n-1]));}
+});
+
+
+test('alternate tee selections share the same route-aware guide and scoring images, never a false tee',()=>{
+ const app=frontendFixture().make();
+ const select=(view)=>view.match(/<img[^>]+src="([^"]+\?view=(?:terrain|frame))"/)?.[1];
+ let count=0;
+ for(const id of app.allIds()){
+  const {m}=app.courseInfo(id);
+  for(const [route,meters] of [['EPPA',m.eppaMeters],['BLAU',m.blauMeters]]){
+   if(!meters)continue;
+   for(let i=0;i<meters.length;i++){
+    const main=m.holeMaps?.[i],zone=m.holeZones?.[i],raw=main||zone;
+    if(!raw)continue;
+    const guide=app.course(id,route,i+1),play=app.holePlayRoute(id,i+1,route),url=select(guide.html);
+    const shared=id==='hcp1'&&[1,2,5,7,8,9,10,13].includes(i+1)&&main;
+    assert.equal(url,raw.replace('/maps/','/map-view/')+'?view='+(zone||shared?'frame':'terrain'),id+':'+route+':'+(i+1));
+    assert.equal(select(play),url);
+    assert.ok(guide.map.includes(url));
+    assert.ok(guide.html.includes('>'+meters[i]+' m</strong>'));
+    assert.ok(play.includes(meters[i]+' m'));
+    if(!shared){assert.match(guide.html,/Vista de zona/);assert.match(play,/Vista de zona/);}
+    count++;
+   }
+  }
+ }
+ assert.ok(count>=180,count);
+ for(const [n,meters] of [[3,57],[17,60],[18,73]]){
+  const main=app.course('hcp1','ACPP',n).html,alt=app.course('hcp1','EPPA',n).html;
+  assert.ok(main.includes('/map-view/hcp1-2025-forat-'+String(n).padStart(2,'0')+'.svg"'));
+  assert.ok(alt.includes('>'+meters+' m</strong>'));
+  assert.match(alt,/\?view=terrain/);
+ }
+});
+
+test('alternate view preserves the actual aerial pixels and only verified annotations',()=>{
+ const app=frontendFixture().make();
+ const render=new Function(workerCode.slice(0,workerCode.indexOf('export default'))+';return routeMapSvg;')();
+ let count=0;
+ for(const id of app.allIds()){
+  const {m}=app.courseInfo(id);if(!m.eppaMeters&&!m.blauMeters)continue;
+  for(let i=0;i<m.meters.length;i++){
+   const main=m.holeMaps?.[i],zone=m.holeZones?.[i],raw=main||zone;if(!raw)continue;
+   const source=readFileSync(new URL('../public'+raw,import.meta.url),'utf8');
+   const image=source.match(/<image\b[^>]*\/>/)?.[0];
+   assert.ok(image,raw);
+   const terrain=render(source,raw,'terrain'),frame=render(source,raw,'frame');
+   const shared=id==='hcp1'&&[1,2,5,7,8,9,10,13].includes(i+1)&&main;
+   for(const v of zone||shared?[terrain,frame]:[terrain]){
+    assert.ok(v?.includes(image),raw);
+    assert.ok(!/RECORREGUT PRINCIPAL|<text[^>]*>[^<]*?(?:ACPP|EPPA|HCP|ICGC)/.test(v),raw+' '+v.match(/RECORREGUT PRINCIPAL|<text[^>]*>[^<]*?(?:ACPP|EPPA|HCP|ICGC)/)?.[0]);
+    assert.match(v,/CC BY 4.0/);
+   }
+   assert.doesNotMatch(terrain,/<(?:path|line|polygon)\b|SORTIDA/i);
+   assert.ok((terrain.match(/<circle\b/g)||[]).length<=1);
+   if(main)assert.match(terrain,/>GREEN<\/text>/,raw);
+   if(zone)assert.match(frame,/GREEN/i,raw);
+   count++;
+  }
+ }
+ assert.ok(count>=170,count);
+ assert.equal(render('<svg/>','/maps/invalid.svg','terrain'),null);
 });

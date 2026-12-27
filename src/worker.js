@@ -66,11 +66,41 @@ function cleanMapSvg(svg,source){
   clean=clean.replace(root,nextRoot+'<metadata>'+escXML('Vista de presentació. Original: '+source+'. '+foot.map(x=>x.replace(/<[^>]*>/g,'')).join(' | '))+'</metadata>');
   return clean;
 }
+// Crop the authored SVG to its original photographic rectangle. For a route
+// without verified tee geometry, only the embedded raster is displayed.
+function routeMapSvg(svg,source,mode){
+  const root=svg.match(/^<svg\b[^>]*>/)?.[0],image=svg.match(/<image\b[^>]*\/>/)?.[0];
+  if(!root||!image)return null;
+  const attr=(s,key)=>s.match(new RegExp('(?:^|\\s)'+key+'="([^"]+)"'))?.[1];
+  const x=Number(attr(image,'x')),y=Number(attr(image,'y')),w=Number(attr(image,'width')),h=Number(attr(image,'height'));
+  if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0||!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(attr(image,'href')||''))return null;
+  const viewRoot=root.replace(/\bwidth="[^"]+"/,'width="'+w+'"').replace(/\bheight="[^"]+"/,'height="'+h+'"').replace(/\bviewBox="[^"]+"/,'viewBox="'+[x,y,w,h].join(' ')+'"');
+  const attribution='<metadata>Ortofoto territorial 2025 © ICGC · CC BY 4.0. Original: '+source+'</metadata>';
+  const title=svg.match(/<title>[^<]*<\/title>/)?.[0]||'';
+  if(mode==='terrain'){
+    // Reuse the already identified green, never the main tee. All coordinates
+    // are read from the authored overlay; if absent, show the aerial alone.
+    const originalOverlays=svg.slice(svg.indexOf(image)+image.length);
+    const greenLabel=originalOverlays.match(/<text\b[^>]*>GREEN(?: APROX\.)?<\/text>/i);
+    const circles=greenLabel?[...originalOverlays.slice(0,greenLabel.index).matchAll(/<circle\b[^>]*\/>/g)]:[];
+    const green=circles.at(-1)?.[0],cx=green?Number(attr(green,'cx')):NaN,cy=green?Number(attr(green,'cy')):NaN;
+    const valid=Number.isFinite(cx)&&Number.isFinite(cy)&&cx>=x+16&&cx<=x+w-16&&cy>=y+16&&cy<=y+h-16;
+    const right=cx<x+w-124,labelX=right?cx+20:cx-111;
+    const marker=valid?'<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#183c2d" stroke="#fff8e5" stroke-width="3"/><rect x="'+labelX+'" y="'+(cy-14)+'" width="91" height="28" rx="6" fill="#183c2d"/><text x="'+(labelX+45.5)+'" y="'+(cy+5)+'" text-anchor="middle" fill="#fff8e5" font-family="system-ui,Arial,sans-serif" font-size="16" font-weight="700">GREEN</text>':'';
+    return viewRoot+title+attribution+image+marker+'</svg>';
+  }
+  if(mode==='frame'){
+    // Keep verified shared-tee / green annotations, excluding the principal-route header and source footer.
+    const overlay=svg.slice(svg.indexOf(image)+image.length,svg.lastIndexOf('</svg>')).replace(/<text\b([^>]*)>[\s\S]*?<\/text>/g,(all,attrs)=>{const labelY=Number(attr(attrs,'y'));return Number.isFinite(labelY)&&labelY>=y&&labelY<=y+h?all:''});
+    return viewRoot+title+attribution+image+overlay+'</svg>';
+  }
+  return null;
+}
 async function cleanMapResponse(req,env,url){
   if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405});
   const file=url.pathname.slice('/map-view/'.length);if(!/^[a-z0-9-]+\.svg$/.test(file))return new Response('Map not found',{status:404});
   const source='/maps/'+file,asset=await env.ASSETS.fetch(new Request(new URL(source,url.origin)));if(!asset.ok)return new Response('Map not found',{status:404});
-  const cleaned=cleanMapSvg(await asset.text(),source);if(!cleaned)return new Response('Map not found',{status:404});
+  const svg=await asset.text(),mode=url.searchParams.get('view');const cleaned=mode===null?cleanMapSvg(svg,source):routeMapSvg(svg,source,mode);if(!cleaned)return new Response('Map not found',{status:404});
   return new Response(req.method==='HEAD'?null:cleaned,{headers:{'content-type':'image/svg+xml; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'"}});
 }
 export default {async fetch(req,env){const url=new URL(req.url);if(url.pathname.startsWith('/map-view/'))return cleanMapResponse(req,env,url);if(url.pathname==='/apple-touch-icon.png'||url.pathname==='/club-golf-ball-v6.png'){const asset=await env.ASSETS.fetch(new Request(new URL('/club-golf-ball-v6.svg',url.origin)));const svg=await asset.text();const data=svg.match(/base64,([A-Za-z0-9+/=]+)/)?.[1];if(!data)return new Response('Icon unavailable',{status:404});return new Response(Uint8Array.from(atob(data),c=>c.charCodeAt(0)),{headers:{'content-type':'image/png','cache-control':'public, max-age=3600'}})}if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);if(!env.DB)return err('Base de dades pendent de configurar.',503);try{await init(env.DB);const db=env.DB,p=url.pathname,m=req.method;if(m!=='GET'&&req.headers.get('Origin')!==url.origin)return err('Origen no vàlid.',403);
