@@ -292,7 +292,7 @@ test('Roc 3 newly realistic partial zones preserve original 18 club diagrams and
  assert.equal(m.meters[0],101);assert.equal(m.handicap[0],8);assert.equal(m.eppaMeters[0],62);
  assert.equal(app.setupRound('roc3').setup.n,18);assert.equal(m.archivedHoleMaps.length,18);
  for(let n=1;n<=18;n++){
- const a=app.course('roc3','ACPP',n);assert.equal(a.coverage.maps,0);assert.equal(a.coverage.zones,9);assert.equal(a.coverage.distances,18);
+ const a=app.course('roc3','ACPP',n);assert.equal(a.coverage.maps,0);assert.equal(a.coverage.zones,18);assert.equal(a.coverage.distances,18);
  const original='https://www.roc3.es/data1/images/hoyo'+n+'.jpg';
  assert.equal(m.archivedHoleMaps[n-1],original);assert.ok(a.credits.includes(original));
  assert.ok(!a.html.includes(original));assert.ok(!app.holePlay('roc3',n).includes(original));
@@ -347,7 +347,7 @@ test('Castelló and Tennis Mora show clean realistic zones; Vallès and Can Rafe
 
 test('Peralada, Portal del Roc, Vallromanes and Roc3 use realistic routes/zones while retaining original club diagrams',()=>{
  const app=frontendFixture().make();
- for(const [id,maps,zones] of [['peralada',0,18],['portal-del-roc',2,15],['vallromanes',0,15],['roc3',0,9]]){
+ for(const [id,maps,zones] of [['peralada',0,18],['portal-del-roc',2,15],['vallromanes',0,15],['roc3',0,18]]){
  const a=app.course(id,'ACPP',1);assert.equal(a.coverage.maps,maps,id);assert.equal(a.coverage.zones,zones,id);assert.equal(a.coverage.crops,0,id);assert.equal(a.coverage.distances,18,id);
  assert.equal(a.m.archivedHoleMaps.filter(Boolean).length,18);assert.match(a.credits,/Plànols del club:/);
  for(let n=1;n<=18;n++){
