@@ -315,3 +315,21 @@ test('all course hole guides and round cards are free of public debug panels, wi
  }
  assert.ok(n>=36*18);
 });
+test('six additional realistic course visuals retain accurate distinction between route and zone',()=>{
+ const app=frontendFixture().make();
+ const counts={'hcp1':[8,10],'gualta':[16,2],'montseny':[17,1],'mas-gurumbau':[8,10],'mas-torrellas':[10,8],'can-cuyas':[0,18]};
+ for(const [id,[maps,zones]] of Object.entries(counts)){
+ const a=app.course(id,'ACPP',1);assert.equal(a.coverage.maps,maps,id);assert.equal(a.coverage.zones,zones,id);assert.equal(a.coverage.crops,0,id);assert.equal(maps+zones,18);assert.equal(a.m.meters.length,18);
+ for(let n=1;n<=18;n++){
+ const b=app.course(id,'ACPP',n);const raw=b.m.holeMaps[n-1]||b.m.holeZones[n-1];assert.ok(raw,id+':'+n);const url=raw.replace('/maps/','/map-view/');
+ assert.ok(b.html.includes(url),id+':'+n);assert.ok(app.holePlay(id,n).includes(url),id+':'+n);
+ assert.ok(!b.html.includes('specific-crop-frame'));assert.ok(!app.holePlay(id,n).includes('specific-crop-frame'));
+ assert.ok(readFileSync(new URL('../public'+raw,import.meta.url)).length>10000);
+ }
+ }
+});
+test('aerial-only course overviews are not advertised as individual maps',()=>{
+ const app=frontendFixture().make();for(const id of ['bellpuig','cambrils','franciac','oller-del-mas','platja-daro','teia']){
+ const a=app.course(id,'ACPP',1);assert.equal(a.m.layoutType,'aerial');assert.equal(a.m.layoutSeparate,true);assert.match(a.map,/Vista aèria actual · sense numeració/);assert.ok(a.map.includes(a.m.layout.replace('/maps/','/map-view/')));assert.ok(!a.html.includes(a.m.layout));assert.ok(!app.holePlay(id,1).includes(a.m.layout));
+ }
+});
