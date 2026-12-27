@@ -1,0 +1,452 @@
+{
+  "source": "https://morris.golf/en/courses/golf-lloret-pitch-y-putt",
+  "club_map": "https://www.golflloret.com/golf-lloret/wp-content/uploads/2016/02/Mapa-Recorregut_V4.jpg",
+  "card": "https://www.golflloret.com/golf-lloret/wp-content/uploads/2016/02/Targeta_joc_Individual.jpg",
+  "ortho": "ICGC ortofoto territorial 2025 CC BY 4.0",
+  "bbox_3857": [
+    313070,
+    5115650,
+    313750,
+    5116330
+  ],
+  "source_dimensions": [
+    2200,
+    2200
+  ],
+  "source_sha256": "67853ca89fe40286d1499d57e90d056fdece67422d9c9ac7d2aaf3a940bbcb9f",
+  "notes": "All 18 published Morris numbered tee and green points: checked overlay against official schematic topology, visible 2025 aerial fairways/greens, all 18 stroke indices match and geodesic discrepancy 3–5 m vs card. Approximate, not measured tee-to-green GPS, no EPPA geometry. Original card distances preserved. Some tees/greens occluded by canopy.",
+  "holes": [
+    {
+      "number": 1,
+      "par": 3,
+      "stroke_index": 3,
+      "tee": [
+        41.698683,
+        2.816542
+      ],
+      "green": [
+        41.6989808,
+        2.8176758
+      ],
+      "distance_measured_m": 99.8,
+      "card_cat_m": 96,
+      "card_eppa_m": 61,
+      "source_pixel_tee": [
+        1507.7157695740734,
+        1229.6078688418493
+      ],
+      "source_pixel_green": [
+        1916.0553064197472,
+        1085.9625133058494
+      ]
+    },
+    {
+      "number": 2,
+      "par": 3,
+      "stroke_index": 1,
+      "tee": [
+        41.699008,
+        2.817433
+      ],
+      "green": [
+        41.6992315,
+        2.8161284
+      ],
+      "distance_measured_m": 111.1,
+      "card_cat_m": 108,
+      "card_eppa_m": 90,
+      "source_pixel_tee": [
+        1828.6105722988448,
+        1072.8424208156546
+      ],
+      "source_pixel_green": [
+        1358.7571944819542,
+        965.0355683417772
+      ]
+    },
+    {
+      "number": 3,
+      "par": 3,
+      "stroke_index": 10,
+      "tee": [
+        41.69918,
+        2.816026
+      ],
+      "green": [
+        41.6995916,
+        2.8153227
+      ],
+      "distance_measured_m": 74.2,
+      "card_cat_m": 70,
+      "card_eppa_m": 70,
+      "source_pixel_tee": [
+        1321.8777020025814,
+        989.8770015785361
+      ],
+      "source_pixel_green": [
+        1068.5832971133127,
+        791.337923050091
+      ]
+    },
+    {
+      "number": 4,
+      "par": 3,
+      "stroke_index": 9,
+      "tee": [
+        41.69962,
+        2.815014
+      ],
+      "green": [
+        41.6990842,
+        2.8156353
+      ],
+      "distance_measured_m": 78.8,
+      "card_cat_m": 76,
+      "card_eppa_m": 76,
+      "source_pixel_tee": [
+        957.4045927348027,
+        777.6388727142202
+      ],
+      "source_pixel_green": [
+        1181.1665915372535,
+        1036.0868380421443
+      ]
+    },
+    {
+      "number": 5,
+      "par": 3,
+      "stroke_index": 5,
+      "tee": [
+        41.698855,
+        2.815647
+      ],
+      "green": [
+        41.6993919,
+        2.814924
+      ],
+      "distance_measured_m": 84.7,
+      "card_cat_m": 80,
+      "card_eppa_m": 59,
+      "source_pixel_tee": [
+        1185.380361673922,
+        1146.6428688839626
+      ],
+      "source_pixel_green": [
+        924.9909762977896,
+        887.6652294271352
+      ]
+    },
+    {
+      "number": 6,
+      "par": 3,
+      "stroke_index": 11,
+      "tee": [
+        41.699288,
+        2.814741
+      ],
+      "green": [
+        41.6986323,
+        2.8139105
+      ],
+      "distance_measured_m": 100.4,
+      "card_cat_m": 97,
+      "card_eppa_m": 76,
+      "source_pixel_tee": [
+        859.0832895429819,
+        937.7823225973065
+      ],
+      "source_pixel_green": [
+        559.9776400894317,
+        1254.0632073011468
+      ]
+    },
+    {
+      "number": 7,
+      "par": 3,
+      "stroke_index": 4,
+      "tee": [
+        41.698469,
+        2.814055
+      ],
+      "green": [
+        41.6989585,
+        2.8147165
+      ],
+      "distance_measured_m": 77.3,
+      "card_cat_m": 73,
+      "card_eppa_m": 73,
+      "source_pixel_tee": [
+        612.019502035349,
+        1332.8314543600359
+      ],
+      "source_pixel_green": [
+        850.259582846227,
+        1096.7190555844675
+      ]
+    },
+    {
+      "number": 8,
+      "par": 3,
+      "stroke_index": 17,
+      "tee": [
+        41.699299,
+        2.814597
+      ],
+      "green": [
+        41.6988688,
+        2.8152524
+      ],
+      "distance_measured_m": 72.5,
+      "card_cat_m": 69,
+      "card_eppa_m": 69,
+      "source_pixel_tee": [
+        807.2215032439871,
+        932.4763781665002
+      ],
+      "source_pixel_green": [
+        1043.2646611631635,
+        1139.9863650926445
+      ]
+    },
+    {
+      "number": 9,
+      "par": 3,
+      "stroke_index": 8,
+      "tee": [
+        41.698918,
+        2.815832
+      ],
+      "green": [
+        41.6989752,
+        2.816917
+      ],
+      "distance_measured_m": 90.3,
+      "card_cat_m": 87,
+      "card_eppa_m": 65,
+      "source_pixel_tee": [
+        1252.0083510166082,
+        1116.2544703584933
+      ],
+      "source_pixel_green": [
+        1642.772504727541,
+        1088.663708128802
+      ]
+    },
+    {
+      "number": 10,
+      "par": 3,
+      "stroke_index": 13,
+      "tee": [
+        41.698712,
+        2.81645
+      ],
+      "green": [
+        41.6981727,
+        2.8155841
+      ],
+      "distance_measured_m": 93.6,
+      "card_cat_m": 90,
+      "card_eppa_m": 86,
+      "source_pixel_tee": [
+        1474.581850549747,
+        1215.6195995219819
+      ],
+      "source_pixel_green": [
+        1162.7268452976612,
+        1475.752141480334
+      ]
+    },
+    {
+      "number": 11,
+      "par": 3,
+      "stroke_index": 7,
+      "tee": [
+        41.698206,
+        2.815066
+      ],
+      "green": [
+        41.6986359,
+        2.8157887
+      ],
+      "distance_measured_m": 76.7,
+      "card_cat_m": 74,
+      "card_eppa_m": 60,
+      "source_pixel_tee": [
+        976.1324600094711,
+        1459.6898763755555
+      ],
+      "source_pixel_green": [
+        1236.4137999974498,
+        1252.3267341963947
+      ]
+    },
+    {
+      "number": 12,
+      "par": 3,
+      "stroke_index": 16,
+      "tee": [
+        41.698407,
+        2.815624
+      ],
+      "green": [
+        41.6987611,
+        2.8161675
+      ],
+      "distance_measured_m": 59.9,
+      "card_cat_m": 56,
+      "card_eppa_m": 56,
+      "source_pixel_tee": [
+        1177.096881918123,
+        1362.7372887911383
+      ],
+      "source_pixel_green": [
+        1372.83911006734,
+        1191.9359981038554
+      ]
+    },
+    {
+      "number": 13,
+      "par": 3,
+      "stroke_index": 6,
+      "tee": [
+        41.69887,
+        2.815753
+      ],
+      "green": [
+        41.6987163,
+        2.8147945
+      ],
+      "distance_measured_m": 81.4,
+      "card_cat_m": 78,
+      "card_eppa_m": 62,
+      "source_pixel_tee": [
+        1223.556398810949,
+        1139.4075385971432
+      ],
+      "source_pixel_green": [
+        878.3513837582294,
+        1213.5454762858503
+      ]
+    },
+    {
+      "number": 14,
+      "par": 3,
+      "stroke_index": 14,
+      "tee": [
+        41.698455,
+        2.815382
+      ],
+      "green": [
+        41.6985028,
+        2.8143768
+      ],
+      "distance_measured_m": 83.6,
+      "card_cat_m": 81,
+      "card_eppa_m": 59,
+      "source_pixel_tee": [
+        1089.9402688322964,
+        1339.5843872403289
+      ],
+      "source_pixel_green": [
+        727.9161883617223,
+        1316.5279389194707
+      ]
+    },
+    {
+      "number": 15,
+      "par": 3,
+      "stroke_index": 18,
+      "tee": [
+        41.698477,
+        2.813846
+      ],
+      "green": [
+        41.6982006,
+        2.8146145
+      ],
+      "distance_measured_m": 70.8,
+      "card_cat_m": 68,
+      "card_eppa_m": 54,
+      "source_pixel_tee": [
+        536.7478816430187,
+        1328.9726349114276
+      ],
+      "source_pixel_green": [
+        813.5241508843918,
+        1462.2945685838076
+      ]
+    },
+    {
+      "number": 16,
+      "par": 3,
+      "stroke_index": 15,
+      "tee": [
+        41.698519,
+        2.814914
+      ],
+      "green": [
+        41.6979628,
+        2.8152817
+      ],
+      "distance_measured_m": 69.0,
+      "card_cat_m": 66,
+      "card_eppa_m": 58,
+      "source_pixel_tee": [
+        921.3894633604693,
+        1308.713824944297
+      ],
+      "source_pixel_green": [
+        1053.8170940696214,
+        1576.9972787260572
+      ]
+    },
+    {
+      "number": 17,
+      "par": 3,
+      "stroke_index": 2,
+      "tee": [
+        41.697886,
+        2.815521
+      ],
+      "green": [
+        41.6984495,
+        2.816346
+      ],
+      "distance_measured_m": 92.8,
+      "card_cat_m": 88,
+      "card_eppa_m": 61,
+      "source_pixel_tee": [
+        1140.0012986624427,
+        1614.0416294100748
+      ],
+      "source_pixel_green": [
+        1437.1261160002218,
+        1342.2373247568441
+      ]
+    },
+    {
+      "number": 18,
+      "par": 3,
+      "stroke_index": 12,
+      "tee": [
+        41.698433,
+        2.81655
+      ],
+      "green": [
+        41.6980071,
+        2.817402
+      ],
+      "distance_measured_m": 85.1,
+      "card_cat_m": 82,
+      "card_eppa_m": 65,
+      "source_pixel_tee": [
+        1510.5969799238921,
+        1350.1961359354284
+      ],
+      "source_pixel_green": [
+        1817.4458821928506,
+        1555.6292281949015
+      ]
+    }
+  ]
+}

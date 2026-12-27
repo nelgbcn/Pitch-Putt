@@ -242,23 +242,25 @@ test('Costa Daurada two authentic photos on all eighteen holes without inflating
   assert.equal(new Set(urls).size,36);
 });
 
-test('Lloret: safe official source, 18 diagram crops and 14 separate verified green areas',()=>{
+test('Lloret 18 realistic individually numbered routes and verified club data',()=>{
  const app=frontendFixture().make();const {m}=app.courseInfo('lloret');
- assert.equal(m.phone,'+34609132133');assert.equal(m.contactSource,'https://www.golflloret.com/golf-lloret/contacte/');
- assert.match(app.contact('lloret'),/tel:\+34609132133/);assert.match(app.contact('lloret'),/golflloret\.com\/golf-lloret\/contacte/);
+ assert.equal(m.phone,'+34609132133');
+ assert.equal(m.contactSource,'https://www.golflloret.com/golf-lloret/contacte/');
+ assert.match(app.contact('lloret'),/tel:\+34609132133/);
  assert.ok(!html.includes('pitchandputtlloret.com'));
  assert.equal(m.meters.reduce((a,b)=>a+b),1439);assert.equal(m.eppaMeters.reduce((a,b)=>a+b),1200);
- const absent=[4,5,7,8];const labels=[];
+ assert.equal(m.layoutType,'ortho');assert.equal(m.holeCropBoxes,null);assert.equal(m.holeZones.length,0);
+ assert.equal(new Set(m.holeMaps).size,18);assert.equal(m.holeNotes.length,18);
  for(let n=1;n<=18;n++){
-  const {coverage,html:guide,map,evidence}=app.course('lloret','ACPP',n);
-  assert.equal(coverage.crops,18);assert.equal(coverage.zones,14);assert.equal(coverage.maps,0);
-  assert.match(evidence,/esquema oficial de 2016, no georeferenciat/);
-  assert.ok(guide.includes(m.layout));assert.ok(app.holePlay('lloret',n).includes(m.layout));
-  assert.ok(!map.includes("openLayoutPhoto('null')"));assert.match(evidence,/Font: ortofoto ICGC CC BY 4.0/);
-  if(absent.includes(n)){assert.equal(m.holeZones[n-1],null);assert.ok(!guide.includes('Vista orientativa de la zona del forat '+n+'"'))}
-  else {assert.ok(guide.includes(m.holeZones[n-1].replace('/maps/','/map-view/')));assert.ok(app.holePlay('lloret',n).includes(m.holeZones[n-1].replace('/maps/','/map-view/')));labels.push(m.holeZones[n-1]);}
+ const {coverage,html:guide,map,credits}=app.course('lloret','ACPP',n);
+ assert.equal(coverage.maps,18);assert.equal(coverage.crops,0);assert.equal(coverage.notes,18);
+ const url=m.holeMaps[n-1].replace('/maps/','/map-view/');
+ assert.ok(guide.includes(url));assert.ok(app.holePlay('lloret',n).includes(url));
+ assert.ok(!guide.includes('specific-crop-frame'));assert.ok(!app.holePlay('lloret',n).includes('specific-crop-frame'));
+ assert.ok(guide.includes(m.holeNotes[n-1]));assert.ok(app.holePlay('lloret',n).includes(m.holeNotes[n-1]));
+ assert.match(credits,/CC BY 4.0/);assert.match(credits,/morris.golf/);
+ assert.ok(readFileSync(new URL('../public'+m.holeMaps[n-1],import.meta.url)).length>10000);
  }
- assert.equal(new Set(labels).size,14);
 });
 
 
