@@ -274,11 +274,11 @@ test('Mas Nou: nine physical holes, two legitimate rounds, official card and eig
  app.keepRound(draft,history);const opened=app.setupRound('mas-nou');assert.equal(opened.round,draft);assert.equal(opened.history,history);
  for(let n=1;n<=18;n++){
   const {coverage,html, map,evidence,credits}=app.course('mas-nou','ACPP',n);
-  assert.equal(coverage.distances,18);assert.equal(coverage.notes,18);assert.equal(coverage.crops,18);assert.equal(coverage.maps,0);assert.equal(coverage.photos,16);
-  assert.match(evidence,/9 forats físics/);assert.match(credits,/Scorecard-Pitch-and-Putt\.pdf/);assert.match(evidence,/posició de les sortides alternatives no verificada/);
+  assert.equal(coverage.distances,18);assert.equal(coverage.notes,18);assert.equal(coverage.crops,0);assert.equal(coverage.zones,18);assert.equal(coverage.maps,0);assert.equal(coverage.photos,16);
+  assert.match(evidence,/9 forats físics/);assert.match(credits,/Scorecard-Pitch-and-Putt\.pdf/);assert.match(evidence,/no mostra les alternatives dels forats físics 5, 7 i 8/);
   const play=app.holePlay('mas-nou',n);assert.doesNotMatch(play,/posició de les sortides alternatives no verificada/);
   assert.equal(!!m.holePhotos[n],![7,16].includes(n));
-  if(m.holePhotos[n]){assert.match(evidence,/Foto oficial del forat físic compartit/);assert.match(play,/Green compartit/);}
+  if(m.holePhotos[n]){assert.match(evidence,/Foto oficial del forat físic compartit/);assert.match(play,/Vista de zona/);}
  }
  assert.equal(new Set(Object.values(m.holePhotos)).size,8);
 });
@@ -357,4 +357,37 @@ test('Peralada, Portal del Roc, Vallromanes and Roc3 use realistic routes/zones 
  }
  }
  const costa=app.course('costa-daurada','ACPP',1);assert.equal(costa.m.layoutType,'aerial');assert.equal(costa.coverage.photos,18);assert.equal(costa.coverage.maps,0);
+});
+
+test('HCP1 official card ACPP and EPPA totals; #10 is 62 m, alternate tee location never fabricated',()=>{
+ const app=frontendFixture().make();const m=app.courseInfo('hcp1').m;
+ assert.equal(m.meters.reduce((a,b)=>a+b,0),1465);assert.equal(m.eppaMeters.reduce((a,b)=>a+b,0),1199);
+ assert.equal(m.meters[9],62);assert.equal(m.eppaMeters[9],62);assert.equal(m.eppaHandicap.length,18);
+ for(let n=1;n<=18;n++){
+ const a=app.course('hcp1','ACPP',n),b=app.course('hcp1','EPPA',n);
+ assert.equal(a.coverage.maps,8);assert.equal(a.coverage.zones,10);
+ assert.match(a.html,new RegExp('Forat '+n+' · Par 3</h3><strong>'+m.meters[n-1]+' m'));
+ assert.match(b.html,new RegExp('Forat '+n+' · Par 3</h3><strong>'+m.eppaMeters[n-1]+' m'));
+ }
+});
+test('Mas Nou and La Garriga actual aerial zones, no inferred unresolved route',()=>{
+ const app=frontendFixture().make();for(const [id,zones] of [['mas-nou',18],['la-garriga',13]]){
+ const a=app.course(id,'ACPP',1);
+ assert.equal(a.coverage.zones,zones,id);assert.equal(a.coverage.maps,0,id);assert.equal(a.coverage.crops,0,id);
+ for(let n=1;n<=18;n++){const b=app.course(id,'ACPP',n),raw=b.m.holeZones[n-1];if(raw){const url=raw.replace('/maps/','/map-view/');assert.ok(b.html.includes(url));assert.ok(app.holePlay(id,n).includes(url));}else assert.match(b.html,/Plànol del forat no disponible/);}
+ }
+});
+test('Mas Pagès 15 identifiable greens on shared red P&P course; three obscured greens remain unclaimed',()=>{
+ const app=frontendFixture().make();const a=app.course('mas-pages','ACPP',1);
+ assert.equal(a.coverage.maps,0);assert.equal(a.coverage.zones,15);assert.equal(a.coverage.distances,18);
+ assert.equal(a.m.archivedHoleMaps.filter(Boolean).length,18);
+ for(let n=1;n<=18;n++){
+ const b=app.course('mas-pages','ACPP',n);const raw=b.m.holeZones[n-1];
+ if([4,5,6].includes(n)){assert.equal(raw,null);assert.match(b.html,/Plànol del forat no disponible/);}
+ else{assert.ok(raw);const url=raw.replace('/maps/','/map-view/');assert.ok(b.html.includes(url));assert.ok(app.holePlay('mas-pages',n).includes(url));}
+ }
+});
+test('Can Cuyàs visible green observations cover 18 shared positions without claiming an alternate tee',()=>{
+ const app=frontendFixture().make();const m=app.courseInfo('can-cuyas').m;assert.equal(m.holeNotes.length,18);
+ for(let n=1;n<=9;n++){assert.equal(m.holeNotes[n-1],m.holeNotes[n+8]);assert.ok(app.course('can-cuyas','ACPP',n).html.includes(m.holeNotes[n-1]));assert.ok(app.holePlay('can-cuyas',n+9).includes(m.holeNotes[n-1]));}
 });
