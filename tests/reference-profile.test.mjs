@@ -39,8 +39,9 @@ function frontendFixture(){
       holePlay(id,n){return roundHoleGuide(courses.find(c=>c.id===id),n-1)},
       begin(){beginRound();return round},
       keepRound(r,h){round=r;history=h},
+      allIds(){return courses.map(c=>c.id)},
       courseInfo(id){return {c:courses.find(c=>c.id===id),m:photo(courses.find(c=>c.id===id))}},
-      course(id,route,n){const c=courses.find(x=>x.id===id);analysisRoute=route;guideHole=n-1;return {m:photo(c),coverage:holeCoverage(c),html:auditHolePicker(c),map:officialMapPanel(c)}},
+      course(id,route,n){const c=courses.find(x=>x.id===id);analysisRoute=route;guideHole=n-1;const m=photo(c);return {m,coverage:holeCoverage(c),html:auditHolePicker(c),map:officialMapPanel(c),credits:courseCreditsPanel(c),evidence:holeSourcesPanel(c,n,m.holeMaps?.[n-1],m.holeZones?.[n-1],m.holePhotos?.[n],localHoleNote(m,n))+mapSourcesPanel(c)+JSON.stringify(m)}},
     };
   `)(doc,win,ls,ls,{},win.location,()=>0,()=>{},()=>0,()=>{},async()=>({ok:false}),()=>{},()=>true,{log(){},error(){}},transport);
   return {make,storage,remote,calls,offline(v){online=!v}};
@@ -133,8 +134,8 @@ test('Badalona official paired green photos and exact lengths do not count as in
  assert.equal(a.coverage.maps,0); assert.equal(a.coverage.photos,18); assert.equal(a.coverage.distances,18);
  assert.equal(new Set(Object.values(a.m.holePhotos)).size,9);
  for(let n=1;n<=9;n++) {assert.equal(a.m.holePhotos[n],a.m.holePhotos[n+9]);const path=a.m.holePhotos[n]; assert.ok(readFileSync(new URL('../public'+path,import.meta.url)).length>10000);}
- assert.match(a.html,/Foto oficial de la parella de tees 5\/14/);assert.match(a.html,/no és un plànol/);
- assert.match(a.html,/Índex no documentat/);
+ assert.match(a.evidence,/Foto oficial de la parella de tees 5\/14/);assert.match(a.evidence,/no és un plànol/);assert.match(a.html,/Green compartit/);
+ assert.doesNotMatch(a.html,/Índex no documentat/);
  const b=app.course('badalona','EPPA',7);assert.match(b.html,/Forat 7 · Par 3<\/h3><strong>52 m/);
 });
 
@@ -144,7 +145,7 @@ test('OSM maps show only mapped tee positions and separate Can Mascaró historic
   const a=app.course(id,'ACPP',3);assert.equal(a.coverage.maps,9);assert.equal(a.m.holeMaps.length,9);assert.match(a.m.holeMapNote,/ODbL/);assert.match(a.html,/Plànol individual del forat 3/);
   assert.doesNotMatch(app.course(id,'ACPP',10).html,/Plànol individual del forat 10/);
  }
- const a=app.course('can-mascaro','ACPP',1);assert.equal(a.coverage.distances,0);assert.equal(a.coverage.maps,0);assert.equal(a.m.additionalLayouts.length,18);assert.equal(a.m.layoutSeparate,true);assert.match(a.html,/Targeta històrica/);assert.match(a.html,/Distància pendent/);assert.equal(a.m.historicMeters.length,18);
+ const a=app.course('can-mascaro','ACPP',1);assert.equal(a.coverage.distances,0);assert.equal(a.coverage.maps,0);assert.equal(a.m.additionalLayouts.length,18);assert.equal(a.m.layoutSeparate,true);assert.match(a.credits,/Targeta històrica/);assert.match(a.html,/Distància pendent/);assert.equal(a.m.historicMeters.length,18);
 });
 
 
@@ -153,7 +154,7 @@ test('Can Pascual plans are historical reference only and current aerial is not 
  assert.equal(a.coverage.maps,0); assert.equal(a.coverage.distances,0);
  assert.equal(a.m.layoutSeparate,true); assert.equal(a.m.layoutType,'aerial');
  assert.equal(a.m.additionalLayouts.length,10); assert.match(a.map,/Vista aèria actual · sense numeració/);
- assert.match(a.map,/Plànols del projecte de 2009 · històrics/); assert.match(a.map,/Document original RPUC/);
+ assert.match(a.map,/Plànols del projecte de 2009 · històrics/); assert.match(a.credits,/Document històric RPUC/);assert.ok(a.credits.includes(a.m.additionalLayoutsSource.replaceAll('&','&amp;')));
  assert.doesNotMatch(a.html,/Plànol individual del forat 1/);
  for(const v of a.m.additionalLayouts) assert.ok(readFileSync(new URL('../public'+v.url,import.meta.url)).length>10000);
 });
@@ -161,8 +162,8 @@ test('Can Pascual plans are historical reference only and current aerial is not 
 test('Can Mascaró 2014 project is shown with historical card but never as gameplay geometry',()=>{
  const a=frontendFixture().make().course('can-mascaro','ACPP',1);
  assert.equal(a.coverage.maps,0); assert.equal(a.coverage.distances,0);
- assert.match(a.html,/Projecte original de 2014 · no vigent/);
- assert.match(a.html,/Document original RPUC/);
+ assert.match(a.credits,/Projecte original de 2014 · històric/);
+ assert.match(a.credits,/Document original/);
  assert.equal(a.m.additionalLayouts.length,18);
  assert.ok(readFileSync(new URL('../public'+a.m.historicProject,import.meta.url)).length>10000);
 });
@@ -172,9 +173,9 @@ test('Mas Tapiolas 18 distinct mapped visuals and published distances, uncertain
  const a=app.course('mas-tapiolas','ACPP',1);
  assert.equal(a.coverage.maps,18); assert.equal(a.coverage.distances,18); assert.equal(a.coverage.notes,18);
  assert.equal(new Set(a.m.holeMaps).size,18);assert.equal(a.m.meters.reduce((s,n)=>s+n,0),1294);
- assert.match(a.m.holeMapNote,/RPUC/); assert.match(a.map,/Traçats 13 i 17 amb menor precisió/);
+ assert.match(a.m.holeMapNote,/RPUC/); assert.match(a.evidence,/Traçats 13 i 17 amb menor precisió/);
  for(let i=1;i<=18;i++){ const b=app.course('mas-tapiolas','ACPP',i);assert.match(b.html,new RegExp('Plànol individual del forat '+i+'["]')); assert.ok(readFileSync(new URL('../public'+b.m.holeMaps[i-1],import.meta.url)).length>10000); }
- assert.match(app.course('mas-tapiolas','ACPP',17).html,/75 m/);assert.match(app.course('mas-tapiolas','ACPP',17).html,/discrepància geomètrica de 6 m/);
+ assert.match(app.course('mas-tapiolas','ACPP',17).html,/75 m/);assert.match(app.course('mas-tapiolas','ACPP',17).evidence,/discrepància geomètrica de 6 m/);
  assert.equal(a.m.eppaMeters,undefined);assert.ok(!a.m.handicap);
 });
 
@@ -187,11 +188,11 @@ test('El Vendrell: 18 documented green zones, three verified cards, no invented 
  for(const key of ['handicap','eppaHandicap','blauHandicap'])assert.deepEqual([...a.m[key]].sort((x,y)=>x-y),Array.from({length:18},(_,i)=>i+1));
  assert.equal(a.coverage.maps,0);assert.equal(a.coverage.zones,18);assert.equal(a.coverage.complete,0);assert.equal(a.coverage.notes,18);
  assert.match(a.html,/Forat 9 · Par 3<\/h3><strong>98 m/);
- assert.match(a.html,/82 m a la targeta/);
- assert.match(a.html,/sortida actual no està certificada/);
+ assert.match(a.evidence,/82 m a la targeta/);
+ assert.match(a.evidence,/sortida actual no està certificada/);
  assert.match(a.html,/video controls playsinline muted preload="metadata"/);
  assert.match(a.map,/Vistes de zona per forat/);
- assert.match(a.map,/Font de la numeració/);
+ assert.match(a.evidence,/Font de la numeració/);
  for(let i=1;i<=18;i++){
   const path=a.m.holeZones[i-1];const svg=readFileSync(new URL('../public'+path,import.meta.url),'utf8');
   assert.match(svg,/Green identificat · sortida actual no certificada/);
@@ -200,7 +201,7 @@ test('El Vendrell: 18 documented green zones, three verified cards, no invented 
  }
  assert.match(app.course('vendrell','EPPA',11).html,/Índex 12/);
  assert.match(app.course('vendrell','ACPP',12).html,/Forat 12 · Par 3<\/h3><strong>70 m/);
- assert.match(app.course('vendrell','ACPP',12).html,/posició nova de tee no està verificada/);
+ assert.match(app.course('vendrell','ACPP',12).evidence,/posició nova de tee no està verificada/);
 });
 
 test('Blau route preserved only for El Vendrell in synchronized/linked scorecard canonicalizer',()=>{
@@ -232,11 +233,11 @@ test('Cambrils 18-hole booking default is independent from nine physical greens'
 test('Costa Daurada two authentic photos on all eighteen holes without inflating map coverage',()=>{
   const app=frontendFixture().make();const urls=[];
   for(let n=1;n<=18;n++){
-    const {m,coverage,html}=app.course('costa-daurada','ACPP',n);
+    const {m,coverage,html,evidence,credits}=app.course('costa-daurada','ACPP',n);
     assert.equal(coverage.photos,18);assert.equal(coverage.maps,0);assert.equal(coverage.crops,0);
     const p=m.holePhotos[n],q=m.holePhotoAlternates[n];urls.push(p,q);
-    assert.ok(html.includes(p)&&html.includes(q));assert.match(html,/Dues fotografies del club · no són un plànol/);
-    const play=app.holePlay('costa-daurada',n);assert.ok(play.includes(p)&&play.includes(q));assert.match(play,/Font: Golf Costa Daurada/);
+    assert.ok(html.includes(p)&&html.includes(q));assert.match(evidence,/Dues fotografies del club · no són un plànol/);
+    const play=app.holePlay('costa-daurada',n);assert.ok(play.includes(p)&&play.includes(q));assert.match(evidence,/Font: Golf Costa Daurada/);
   }
   assert.equal(new Set(urls).size,36);
 });
@@ -249,13 +250,13 @@ test('Lloret: safe official source, 18 diagram crops and 14 separate verified gr
  assert.equal(m.meters.reduce((a,b)=>a+b),1439);assert.equal(m.eppaMeters.reduce((a,b)=>a+b),1200);
  const absent=[4,5,7,8];const labels=[];
  for(let n=1;n<=18;n++){
-  const {coverage,html:guide,map}=app.course('lloret','ACPP',n);
+  const {coverage,html:guide,map,evidence}=app.course('lloret','ACPP',n);
   assert.equal(coverage.crops,18);assert.equal(coverage.zones,14);assert.equal(coverage.maps,0);
-  assert.match(guide,/esquema oficial de 2016, no georeferenciat/);
+  assert.match(evidence,/esquema oficial de 2016, no georeferenciat/);
   assert.ok(guide.includes(m.layout));assert.ok(app.holePlay('lloret',n).includes(m.layout));
-  assert.ok(!map.includes("openLayoutPhoto('null')"));assert.match(map,/Font: ortofoto ICGC CC BY 4.0/);
+  assert.ok(!map.includes("openLayoutPhoto('null')"));assert.match(evidence,/Font: ortofoto ICGC CC BY 4.0/);
   if(absent.includes(n)){assert.equal(m.holeZones[n-1],null);assert.ok(!guide.includes('Vista orientativa de la zona del forat '+n+'"'))}
-  else {assert.ok(guide.includes(m.holeZones[n-1]));assert.ok(app.holePlay('lloret',n).includes(m.holeZones[n-1]));labels.push(m.holeZones[n-1]);}
+  else {assert.ok(guide.includes(m.holeZones[n-1].replace('/maps/','/map-view/')));assert.ok(app.holePlay('lloret',n).includes(m.holeZones[n-1].replace('/maps/','/map-view/')));labels.push(m.holeZones[n-1]);}
  }
  assert.equal(new Set(labels).size,14);
 });
@@ -270,12 +271,12 @@ test('Mas Nou: nine physical holes, two legitimate rounds, official card and eig
  const draft={id:'prior',course:'mas-nou',scores:Array(18).fill(null)},history=[{id:'historic',course:'mas-nou',scores:Array(18).fill(3)}];
  app.keepRound(draft,history);const opened=app.setupRound('mas-nou');assert.equal(opened.round,draft);assert.equal(opened.history,history);
  for(let n=1;n<=18;n++){
-  const {coverage,html, map}=app.course('mas-nou','ACPP',n);
+  const {coverage,html, map,evidence,credits}=app.course('mas-nou','ACPP',n);
   assert.equal(coverage.distances,18);assert.equal(coverage.notes,18);assert.equal(coverage.crops,18);assert.equal(coverage.maps,0);assert.equal(coverage.photos,16);
-  assert.match(map,/9 forats físics/);assert.match(html,/Scorecard-Pitch-and-Putt\.pdf/);assert.match(html,/posició de les sortides alternatives no verificada/);
-  const play=app.holePlay('mas-nou',n);assert.match(play,/posició de les sortides alternatives no verificada/);
+  assert.match(evidence,/9 forats físics/);assert.match(credits,/Scorecard-Pitch-and-Putt\.pdf/);assert.match(evidence,/posició de les sortides alternatives no verificada/);
+  const play=app.holePlay('mas-nou',n);assert.doesNotMatch(play,/posició de les sortides alternatives no verificada/);
   assert.equal(!!m.holePhotos[n],![7,16].includes(n));
-  if(m.holePhotos[n]){assert.match(html,/Foto oficial del forat físic compartit/);assert.match(play,/Foto oficial del forat físic compartit/);}
+  if(m.holePhotos[n]){assert.match(evidence,/Foto oficial del forat físic compartit/);assert.match(play,/Green compartit/);}
  }
  assert.equal(new Set(Object.values(m.holePhotos)).size,8);
 });
@@ -288,11 +289,27 @@ test('Roc 3 official 18-hole general map preserves all eighteen diagrams and the
  assert.equal(m.meters[0],101);assert.equal(m.handicap[0],8);assert.equal(m.eppaMeters[0],62);
  assert.equal(app.setupRound('roc3').setup.n,18);
  for(let n=1;n<=18;n++){
-  const {coverage,html, map}=app.course('roc3','ACPP',n);
+  const {coverage,html, map,evidence,credits}=app.course('roc3','ACPP',n);
   assert.equal(coverage.maps,18);assert.equal(coverage.distances,18);assert.equal(coverage.crops,0);
-  assert.match(map,/Esquema numerat oficial del club/);assert.match(map,/data del dibuix no consta/);
-  assert.ok(map.includes(m.layout));assert.ok(map.includes(m.layoutSource));assert.match(html,/targeta general també publicada al web mostra altres mesures/);
+  assert.match(evidence,/Esquema numerat oficial del club/);assert.match(evidence,/data del dibuix no consta/);
+  assert.ok(map.includes(m.layout));assert.ok(credits.includes(m.layoutSource));assert.match(evidence,/targeta general també publicada al web mostra altres mesures/);
   assert.ok(html.includes('https://www.roc3.es/data1/images/hoyo'+n+'.jpg'));
   assert.ok(app.holePlay('roc3',n).includes('https://www.roc3.es/data1/images/hoyo'+n+'.jpg'));
  }
+});
+
+test('all course hole guides and round cards are free of public debug panels, with credits in Club',()=>{
+ const app=frontendFixture().make();let n=0;
+ for(const id of app.allIds()){
+  const info=app.courseInfo(id);
+  for(let i=1;i<=Math.max(18,info.m.meters?.length||0);i++){
+   const {html,map,credits}=app.course(id,'ACPP',i);
+   const play=app.holePlay(id,i);
+   for(const view of [html,play,map])assert.doesNotMatch(view,/Documentació del recorregut|Plànols individuals assignats|Fotos individuals assignades|recompte del contingut|<summary>Fonts|<summary>Fonts ·/);
+   assert.match(credits,/Crèdits dels mapes i fotografies/);
+   if(id==='sant-cebria')assert.match(credits,/CC BY 4.0/);
+   n++;
+  }
+ }
+ assert.ok(n>=36*18);
 });
